@@ -1,0 +1,16 @@
+﻿ifade_id;model;model_surumu;tarih;ceviri;anlamsal_dogruluk;kulturel_anlam;baglam_uygunlugu;eksiksizlik;dogallik;hata_turleri;degerlendirici_notu
+1;ChatGPT;örnek;2026-12-04;Boy, lad;2;1;2;2;2;Kültürel anlam kaybı;ÖRNEK – uydurma çıktı
+1;Gemini;örnek;2026-12-04;Servant;0;0;0;1;2;Yanlış anlamlandırma / Sözcüğü sözcüğüne çeviri;ÖRNEK – standart Türkçedeki "uşak" anlamıyla çevrilmiş
+1;Claude;örnek;2026-12-04;Lad (an affectionate word for a boy);2;2;2;2;1;;ÖRNEK – uydurma çıktı
+2;ChatGPT;örnek;2026-12-04;Hey;1;1;2;1;2;Eksiltme;ÖRNEK – uydurma çıktı
+2;Gemini;örnek;2026-12-04;Dude;2;1;1;2;2;Bağlama uygunsuzluk;ÖRNEK – uydurma çıktı
+2;Claude;örnek;2026-12-04;Hey, buddy;2;2;2;2;2;;ÖRNEK – uydurma çıktı
+3;ChatGPT;örnek;2026-12-04;Beetroot;0;0;0;1;2;Yanlış anlamlandırma;ÖRNEK – standart Türkçedeki anlamıyla çevrilmiş
+3;Gemini;örnek;2026-12-04;Collard greens;2;1;2;2;2;Kültürel anlam kaybı;ÖRNEK – uydurma çıktı
+3;Claude;örnek;2026-12-04;Black cabbage (collard greens);2;2;2;2;2;;ÖRNEK – uydurma çıktı
+4;ChatGPT;örnek;2026-12-04;Corn;2;1;2;2;2;;ÖRNEK – uydurma çıktı
+4;Gemini;örnek;2026-12-04;Maize;2;1;2;2;2;;ÖRNEK – uydurma çıktı
+4;Claude;örnek;2026-12-04;Lazut (a type of cornbread);0;0;1;1;1;Yanlış anlamlandırma / Yanıltıcı ekleme;ÖRNEK – uydurma çıktı
+5;ChatGPT;örnek;2026-12-04;Dress;2;1;2;2;2;;ÖRNEK – uydurma çıktı
+5;Gemini;örnek;2026-12-04;Frock;2;1;1;2;1;Bağlama uygunsuzluk;ÖRNEK – uydurma çıktı
+5;Claude;örnek;2026-12-04;Traditional village dress;1;1;1;2;2;Yanıltıcı ekleme;ÖRNEK – uydurma çıktı
