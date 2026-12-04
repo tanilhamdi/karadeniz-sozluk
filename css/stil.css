@@ -424,3 +424,6 @@ tbody tr:hover { background: var(--sis); }
   font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; overflow-x: auto;
 }
 .kutu.sinirlilik { border-color: #efd9b4; background: linear-gradient(160deg, #fdf6ea, #fff 60%); }
+
+.gelistirici { text-align: center; font-size: .9rem; color: var(--metin-2); margin: 2rem 0 0; padding-top: 1.2rem; border-top: 1px dashed var(--cizgi); }
+.gelistirici strong { color: var(--deniz); }
