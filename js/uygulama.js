@@ -868,6 +868,7 @@ function hakkindaSayfasi() {
         ${kisi('Halise Özkal', 'Araştırmacı')}
         ${kisi('Selin Merve Kocagöz', 'Araştırmacı')}
         ${kisi('Eren Doğukan Keleş', 'Danışman')}
+        ${kisi('Tanıl Hamdi Taha Alparslan', 'Web Geliştiricisi')}
       </div>
       <p class="kucuk" style="margin-top:1rem">İstanbul Sağlık ve Teknoloji Üniversitesi · TÜBİTAK 2209-A Üniversite Öğrencileri Araştırma Projeleri Destekleme Programı</p>
     </div>
