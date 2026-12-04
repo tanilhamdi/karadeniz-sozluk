@@ -780,26 +780,27 @@ function hakkindaSayfasi() {
     const harf = (bas[0][0] + (bas.length > 1 ? bas[bas.length - 1][0] : '')).toLocaleUpperCase('tr');
     return `<div class="kisi"><div class="avatar" aria-hidden="true">${h(harf)}</div><strong>${h(ad)}</strong><span>${h(rol)}</span></div>`;
   };
+  // Proje önerisindeki (PDF) kaynakçanın birebir aynısı; değiştirmeyin.
   const kaynaklar = [
-    'Atkins, B. T. S., & Rundell, M. (2008). <em>The Oxford guide to practical lexicography.</em> Oxford University Press.',
-    'Baker, M. (2018). <em>In other words: A coursebook on translation</em> (3rd ed.). Routledge.',
-    'Baniata, L. H., Ampomah, I. K. E., & Park, S. (2021). A transformer-based neural machine translation model for Arabic dialects that utilizes subword units. <em>Sensors, 21</em>(19), 6509.',
-    'Delihasanoğlu Çiftci, E. (2024). Akçakoca ağzındaki bazı kelimelerin derlenmesi ve semantik olarak incelenmesi. <em>Türk Dünyası Dil ve Edebiyat Dergisi, 58</em>, 115–134.',
-    'Faheem, M. A., Wassif, K. T., Bayomi, H., & Abdou, S. M. (2024). Improving neural machine translation for low resource languages through non-parallel corpora. <em>Scientific Reports, 14</em>, 2265.',
-    'Freitag, M., Foster, G., Grangier, D., Ratnakar, V., Tan, Q., & Macherey, W. (2021). Experts, errors, and context: A large-scale study of human evaluation for machine translation. <em>TACL, 9</em>, 1460–1474.',
-    'Kalaš, F., & Lipták, P. (2025). AI and the translation of idioms – Challenges, success, and a corpus perspective. <em>Jazykovedný časopis, 76</em>(1), 258–267.',
-    'Landau, S. I. (2001). <em>Dictionaries: The art and craft of lexicography</em> (2nd ed.). Cambridge University Press.',
-    'Mirzakhalov, J., vd. (2021). A large-scale study of machine translation in Turkic languages. <em>Proceedings of EMNLP 2021</em>, 5876–5890.',
-    'Moslehpour, R. (2025). Idiomatic expressions in English-to-Persian translation: Human vs. AI performance. <em>IJLTS, 6</em>(3), 26–40.',
-    'Newmark, P. (1988). <em>A textbook of translation.</em> Prentice Hall.',
-    'Nida, E. A. (1964). <em>Toward a science of translating.</em> Brill.',
-    'Noriega-Santiáñez, L., & Corpas Pastor, G. (2025). Measuring creative phraseology in literature: Machine translation systems versus large language models. <em>Yearbook of Phraseology, 16</em>(1), 125–152.',
-    'Orta ve Doğu Karadeniz ağızlarında görülen deyimler üzerine bir değerlendirme (2008). <em>Turkish Studies.</em>',
-    'Pramartha, C., vd. (2026). Designing and evaluating a community-based digital dictionary system for the Balinese language. <em>IJECE, 16</em>(3), 1369–1381.',
-    'Sebzecioğlu, T., & Koç, B. (2025). Büyük dil modellerinin kültür-bağımlı Türkçe kalıp sözleri İngilizceye aktarma yeterliliği üzerine bir inceleme. <em>Nevşehir Hacı Bektaş Veli Üniversitesi SBE Dergisi</em>, 119–141.',
-    'Tannous, B., & Haider, A. S. (2025). Assessing the accuracy of AI tools (Google Translate and Gemini) in translating Arabic idiomatic expressions and proverbs into English. <em>IJAIT, 34</em>(4–5).',
-    'Türk Dil Kurumu. (t.y.). <em>Derleme Sözlüğü.</em> <a href="https://sozluk.gov.tr/" rel="noopener">sozluk.gov.tr</a>',
-    'UNESCO. (2003). <em>Convention for the safeguarding of the intangible cultural heritage.</em>',
+    'Atkins, B. T. S., & Rundell, M. (2008). The Oxford guide to practical lexicography. Oxford University Press.',
+    'Baker, M. (2018). In other words: A coursebook on translation (3rd ed.). Routledge.',
+    'Baniata, L. H., Ampomah, I. K. E., & Park, S. (2021). A transformer-based neural machine translation model for Arabic dialects that utilizes subword units. Sensors, 21(19), Article 6509. <a href="https://doi.org/10.3390/s21196509" rel="noopener">https://doi.org/10.3390/s21196509</a>',
+    'Delihasanoğlu Çiftci, E. (2024). Akçakoca ağzındaki bazı kelimelerin derlenmesi ve semantik olarak incelenmesi. Türk Dünyası Dil ve Edebiyat Dergisi, 58, 115–134. <a href="https://doi.org/10.24155/tdk.2024.241" rel="noopener">https://doi.org/10.24155/tdk.2024.241</a>',
+    'Faheem, M. A., Wassif, K. T., Bayomi, H., & Abdou, S. M. (2024). Improving neural machine translation for low resource languages through non-parallel corpora: A case study of Egyptian dialect to modern standard Arabic translation. Scientific Reports, 14, Article 2265. <a href="https://doi.org/10.1038/s41598-023-51090-4" rel="noopener">https://doi.org/10.1038/s41598-023-51090-4</a>',
+    'Freitag, M., Foster, G., Grangier, D., Ratnakar, V., Tan, Q., & Macherey, W. (2021). Experts, errors, and context: A large-scale study of human evaluation for machine translation. Transactions of the Association for Computational Linguistics, 9, 1460–1474. <a href="https://doi.org/10.1162/tacl_a_00437" rel="noopener">https://doi.org/10.1162/tacl_a_00437</a>',
+    'Kalaš, F., & Lipták, P. (2025). AI and the translation of idioms – Challenges, success, and a corpus perspective. Jazykovedný časopis, 76(1), 258–267. <a href="https://doi.org/10.2478/jazcas-2025-0023" rel="noopener">https://doi.org/10.2478/jazcas-2025-0023</a>',
+    'Landau, S. I. (2001). Dictionaries: The art and craft of lexicography (2nd ed.). Cambridge University Press.',
+    'Mirzakhalov, J., vd. (2021). A large-scale study of machine translation in Turkic languages. Proceedings of EMNLP 2021, 5876–5890.',
+    'Moslehpour, R. (2025). Idiomatic expressions in English-to-Persian translation: Human vs. AI performance. International Journal of Linguistics and Translation Studies, 6(3), 26–40. <a href="https://doi.org/10.36892/ijlts.v6i3.598" rel="noopener">https://doi.org/10.36892/ijlts.v6i3.598</a>',
+    'Newmark, P. (1988). A textbook of translation. Prentice Hall.',
+    'Nida, E. A. (1964). Toward a science of translating. Brill.',
+    'Noriega-Santiáñez, L., & Corpas Pastor, G. (2025). Measuring creative phraseology in literature: Machine translation systems versus large language models. Yearbook of Phraseology, 16(1), 125–152. <a href="https://doi.org/10.1515/phras-2025-0006" rel="noopener">https://doi.org/10.1515/phras-2025-0006</a>',
+    'Orta ve Doğu Karadeniz ağızlarında görülen deyimler üzerine bir değerlendirme (2008). <a href="https://turkishstudies.net/DergiTamDetay.aspx?ID=353" rel="noopener">https://turkishstudies.net/DergiTamDetay.aspx?ID=353</a>',
+    'Pramartha, C., Purnama, M. J., Sarasvananda, I. B. G., Arka, I. W., & Watiniasih, N. L. (2026). Designing and evaluating a community-based digital dictionary system for the Balinese language: An IT innovation adoption study. International Journal of Electrical and Computer Engineering, 16(3), 1369–1381. <a href="https://doi.org/10.11591/ijece.v16i3.pp1369-1381" rel="noopener">https://doi.org/10.11591/ijece.v16i3.pp1369-1381</a>',
+    'Sebzecioğlu, T., & Koç, B. (2025). Büyük dil modellerinin kültür-bağımlı Türkçe kalıp sözleri İngilizceye aktarma yeterliliği üzerine bir inceleme. Nevşehir Hacı Bektaş Veli Üniversitesi SBE Dergisi, YZ (AI) ve Gelecek Perspektifler, 119–141. <a href="https://doi.org/10.30783/nevsosbilen.1753223" rel="noopener">https://doi.org/10.30783/nevsosbilen.1753223</a>',
+    'Tannous, B., & Haider, A. S. (2025). Assessing the accuracy of AI tools (Google Translate and Gemini) in translating Arabic idiomatic expressions and proverbs into English. International Journal on Artificial Intelligence Tools, 34(4–5). <a href="https://doi.org/10.1142/S0218213025500162" rel="noopener">https://doi.org/10.1142/S0218213025500162</a>',
+    'Türk Dil Kurumu. (t.y.). Derleme Sözlüğü. <a href="https://sozluk.gov.tr/" rel="noopener">https://sozluk.gov.tr/</a>',
+    'UNESCO. (2003). Convention for the safeguarding of the intangible cultural heritage. <a href="https://ich.unesco.org/en/convention" rel="noopener">https://ich.unesco.org/en/convention</a>',
   ];
   return `<section class="kap sayfa">
     <header class="sayfa-baslik"><h1>Hakkında</h1>
