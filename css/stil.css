@@ -427,3 +427,4 @@ tbody tr:hover { background: var(--sis); }
 
 .gelistirici { text-align: center; font-size: .9rem; color: var(--metin-2); margin: 2rem 0 0; padding-top: 1.2rem; border-top: 1px dashed var(--cizgi); }
 .gelistirici strong { color: var(--deniz); }
+.kisi .kurum { display: block; margin-top: .35rem; font-size: .78rem; color: var(--findik); line-height: 1.35; }

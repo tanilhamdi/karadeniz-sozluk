@@ -819,10 +819,10 @@ Kurallar:
 
 /* ---------- Hakkında ---------- */
 function hakkindaSayfasi() {
-  const kisi = (ad, rol) => {
+  const kisi = (ad, rol, kurum = '') => {
     const bas = ad.split(' ').filter(Boolean);
     const harf = (bas[0][0] + (bas.length > 1 ? bas[bas.length - 1][0] : '')).toLocaleUpperCase('tr');
-    return `<div class="kisi"><div class="avatar" aria-hidden="true">${h(harf)}</div><strong>${h(ad)}</strong><span>${h(rol)}</span></div>`;
+    return `<div class="kisi"><div class="avatar" aria-hidden="true">${h(harf)}</div><strong>${h(ad)}</strong><span>${h(rol)}</span>${kurum ? `<small class="kurum">${h(kurum)}</small>` : ''}</div>`;
   };
   // Proje önerisindeki (PDF) kaynakçanın birebir aynısı; değiştirmeyin.
   const kaynaklar = [
@@ -868,14 +868,13 @@ function hakkindaSayfasi() {
         ${kisi('Halise Özkal', 'Araştırmacı')}
         ${kisi('Selin Merve Kocagöz', 'Araştırmacı')}
         ${kisi('Eren Doğukan Keleş', 'Danışman')}
+        ${kisi('Tanıl Hamdi Taha Alparslan', 'Web Geliştiricisi', 'Eötvös Loránd Üniversitesi (ELTE), Bilgisayar Bilimleri')}
       </div>
       <p class="kucuk" style="margin-top:1rem">İstanbul Sağlık ve Teknoloji Üniversitesi · TÜBİTAK 2209-A Üniversite Öğrencileri Araştırma Projeleri Destekleme Programı</p>
     </div>
 
     <div class="kutu"><h2>Kaynakça</h2><ol class="kaynakca">${kaynaklar.map((k) => `<li>${k}</li>`).join('')}</ol></div>
 
-    <p class="gelistirici">Web sitesi tasarımı ve geliştirme: <strong>Tanıl Hamdi Taha Alparslan</strong>
-      (Eötvös Loránd Üniversitesi – ELTE, Bilgisayar Bilimleri)</p>
   </section>`;
 }
 
