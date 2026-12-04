@@ -1,6 +1,51 @@
-﻿id;ifade;yore;turkce_anlam;ingilizce_karsilik;ornek_cumle;ornek_cumle_ingilizce;kaynak;durum;not
-1;Uşak;Trabzon, Rize;Çocuk, oğlan, delikanlı. Sevgiyle ve hitap olarak da kullanılır.;Boy, lad (affectionate);;;ÖRNEK – TDK Derleme Sözlüğü'nden doğrulanacak;örnek;Standart Türkçedeki "hizmetçi" anlamıyla karıştırılmamalıdır.
-2;Ula;Trabzon, Rize;Yakın kişiler arasında kullanılan samimi seslenme sözü.;Hey (informal, friendly address);;;ÖRNEK – TDK Derleme Sözlüğü'nden doğrulanacak;örnek;
-3;Pancar;Doğu Karadeniz geneli;Karalahana.;Collard greens (black cabbage), not beetroot;;;ÖRNEK – TDK Derleme Sözlüğü'nden doğrulanacak;örnek;Standart Türkçede "pancar" kırmızı pancar ya da şeker pancarı anlamına gelir.
-4;Lazut;Rize, Artvin;Mısır.;Corn, maize;;;ÖRNEK – TDK Derleme Sözlüğü'nden doğrulanacak;örnek;
-5;Fistan;Doğu Karadeniz geneli;Kadın elbisesi, entari.;(Woman's) dress;;;ÖRNEK – TDK Derleme Sözlüğü'nden doğrulanacak;örnek;
+﻿id;ifade;yore;turkce_anlam;ingilizce_karsilik;ornek_cumle;ornek_cumle_ingilizce;kaynak;kaynak_url;durum;not
+1;Abanges;Trabzon;Kıt akıllı;Foolish;;;Doğu Karadeniz Kültür Envanteri Projesi – Yerel Sözlük (karadeniz.gov.tr);https://karadeniz.gov.tr/yerel-sozluk-7/#nesne0;doğrulanmadı;
+2;Aborotçi;Rize;Palavracı;Braggart;;;Doğu Karadeniz Kültür Envanteri Projesi – Yerel Sözlük (karadeniz.gov.tr);https://karadeniz.gov.tr/yerel-sozluk-2/#nesne0;doğrulanmadı;
+3;Abrul;Ordu;Nisan ayı;April;;;Doğu Karadeniz Kültür Envanteri Projesi – Yerel Sözlük (karadeniz.gov.tr);https://karadeniz.gov.tr/yerel-sozluk-6/#nesne0;doğrulanmadı;
+4;Abraş;Giresun;Şaşı;Cross-eyed person;;;Doğu Karadeniz Kültür Envanteri Projesi – Yerel Sözlük (karadeniz.gov.tr);https://karadeniz.gov.tr/yerel-sozluk-5/#nesne0;doğrulanmadı;
+5;Ahlat;Ordu;Yabani armut;Wild pear;;;Doğu Karadeniz Kültür Envanteri Projesi – Yerel Sözlük (karadeniz.gov.tr);https://karadeniz.gov.tr/yerel-sozluk-6/#nesne0;doğrulanmadı;
+6;Afilcan;Rize;Aniden;Suddenly;;;Doğu Karadeniz Kültür Envanteri Projesi – Yerel Sözlük (karadeniz.gov.tr);https://karadeniz.gov.tr/yerel-sozluk-2/#nesne0;doğrulanmadı;
+7;Aftoz;Trabzon;Yar, sevgili, canan;Sweatheart / beloved;;;Doğu Karadeniz Kültür Envanteri Projesi – Yerel Sözlük (karadeniz.gov.tr);https://karadeniz.gov.tr/yerel-sozluk-7/#nesne0;doğrulanmadı;
+8;Ağu;Trabzon;Zehir;Poison;;;Doğu Karadeniz Kültür Envanteri Projesi – Yerel Sözlük (karadeniz.gov.tr);https://karadeniz.gov.tr/yerel-sozluk-7/#nesne0;doğrulanmadı;
+9;Ahbin;Rize;Hayvan altlığı olarak kullanılan yaprak ve gübre karışımı;Animal bedding manure;;;Doğu Karadeniz Kültür Envanteri Projesi – Yerel Sözlük (karadeniz.gov.tr);https://karadeniz.gov.tr/yerel-sozluk-2/#nesne0;doğrulanmadı;
+10;Ahaviça;Rize;İlk defa hamile kalan kadın;First-time expextant mother;;;Doğu Karadeniz Kültür Envanteri Projesi – Yerel Sözlük (karadeniz.gov.tr);https://karadeniz.gov.tr/yerel-sozluk-2/#nesne0;doğrulanmadı;
+11;Akunduruk;Ordu;Reçine;Pine resin;;;Doğu Karadeniz Kültür Envanteri Projesi – Yerel Sözlük (karadeniz.gov.tr);https://karadeniz.gov.tr/yerel-sozluk-6/#nesne0;doğrulanmadı;
+12;Alaf;Rize;Yeşil bitkilerden oluşan hayvan yemi;Animal feed;;;Doğu Karadeniz Kültür Envanteri Projesi – Yerel Sözlük (karadeniz.gov.tr);https://karadeniz.gov.tr/yerel-sozluk-2/#nesne0;doğrulanmadı;
+13;Alaf;Trabzon;Yulaf;Oat;;;Doğu Karadeniz Kültür Envanteri Projesi – Yerel Sözlük (karadeniz.gov.tr);https://karadeniz.gov.tr/yerel-sozluk-7/#nesne0;doğrulanmadı;
+14;Alamuk;Giresun;Yağmur sonrası güneş açınca oluşan sıcak ve bunaltıcı hava;Hot, humid and oppressive weather;;;Doğu Karadeniz Kültür Envanteri Projesi – Yerel Sözlük (karadeniz.gov.tr);https://karadeniz.gov.tr/yerel-sozluk-5/#nesne0;doğrulanmadı;
+15;Alahra kolofi;Rize;Evleneceği kişiyi rüyada görmeye yönelik geleneksel uygulamada kullanılan tuzlu ekmek;Fortune-telling ritual bread;;;Doğu Karadeniz Kültür Envanteri Projesi – Yerel Sözlük (karadeniz.gov.tr);https://karadeniz.gov.tr/yerel-sozluk-2/#nesne0;doğrulanmadı;
+16;Alaturbi;Trabzon;Yerel takvimde 5-6 Temmuz günleri;Traditional sea-bathing days;;;Doğu Karadeniz Kültür Envanteri Projesi – Yerel Sözlük (karadeniz.gov.tr);https://karadeniz.gov.tr/yerel-sozluk-7/#nesne0;doğrulanmadı;
+17;Albasti;Trabzon;Lohusa ve bebeklere zarar verdiğine inanılan kötü ruh;Postpartum evil spirit;;;Doğu Karadeniz Kültür Envanteri Projesi – Yerel Sözlük (karadeniz.gov.tr);https://karadeniz.gov.tr/yerel-sozluk-7/#nesne0;doğrulanmadı;
+18;Alikonda;Trabzon;Denizanası;Jellyfish;;;Doğu Karadeniz Kültür Envanteri Projesi – Yerel Sözlük (karadeniz.gov.tr);https://karadeniz.gov.tr/yerel-sozluk-7/#nesne0;doğrulanmadı;
+19;Alamuk;Ordu;Çok sıcak, bulutlu ve nemli hava;Humid weather;;;Doğu Karadeniz Kültür Envanteri Projesi – Yerel Sözlük (karadeniz.gov.tr);https://karadeniz.gov.tr/yerel-sozluk-6/#nesne0;doğrulanmadı;
+20;Ander;Giresun;Sahipsiz;Worthless / useless;;;Doğu Karadeniz Kültür Envanteri Projesi – Yerel Sözlük (karadeniz.gov.tr);https://karadeniz.gov.tr/yerel-sozluk-5/#nesne0;doğrulanmadı;
+21;Antara;Trabzon;Dağ çileği, kocayemiş;Wild strawberry;;;Doğu Karadeniz Kültür Envanteri Projesi – Yerel Sözlük (karadeniz.gov.tr);https://karadeniz.gov.tr/yerel-sozluk-7/#nesne0;doğrulanmadı;
+22;Avda;Ordu;Pekmez pişerken üzerinde biriken beyazlık;White foam on boiling molasses;;;Doğu Karadeniz Kültür Envanteri Projesi – Yerel Sözlük (karadeniz.gov.tr);https://karadeniz.gov.tr/yerel-sozluk-6/#nesne0;doğrulanmadı;
+23;Avuz;Giresun;Yeni doğurmuş hayvandan sağılan süt;Milk drawn from an animal that has recently given birth;;;Doğu Karadeniz Kültür Envanteri Projesi – Yerel Sözlük (karadeniz.gov.tr);https://karadeniz.gov.tr/yerel-sozluk-5/#nesne0;doğrulanmadı;
+24;Badal;Ordu;Merdiven basamağı;Stair tread;;;Doğu Karadeniz Kültür Envanteri Projesi – Yerel Sözlük (karadeniz.gov.tr);https://karadeniz.gov.tr/yerel-sozluk-6/#nesne0;doğrulanmadı;
+25;Bad;Giresun;İnce uzun ağaçlardan kazığa çakılarak yapılan korunak;A shelter made by driving stakes into the ground from tall, slender trees.;;;Doğu Karadeniz Kültür Envanteri Projesi – Yerel Sözlük (karadeniz.gov.tr);https://karadeniz.gov.tr/yerel-sozluk-5/#nesne0;doğrulanmadı;
+26;Badut;Ordu;Sebze salkımı;Vegetable cluster;;;Doğu Karadeniz Kültür Envanteri Projesi – Yerel Sözlük (karadeniz.gov.tr);https://karadeniz.gov.tr/yerel-sozluk-6/#nesne0;doğrulanmadı;
+27;Başakçı;Giresun;Fındık tanelerini yeşil kabuktan el gücüyle çıkaran işçiler;Fındık tanelerini yeşil kabuktan el gücüyle çıkaran işçiler;;;Doğu Karadeniz Kültür Envanteri Projesi – Yerel Sözlük (karadeniz.gov.tr);https://karadeniz.gov.tr/yerel-sozluk-5/#nesne0;doğrulanmadı;
+28;Bardabaş;Ordu;Yaramaz, yerinde duramayan çocuk;Naughty, restless child;;;Doğu Karadeniz Kültür Envanteri Projesi – Yerel Sözlük (karadeniz.gov.tr);https://karadeniz.gov.tr/yerel-sozluk-6/#nesne0;doğrulanmadı;
+29;Barhana;Trabzon;Küçük kervan;Small caravan;;;Doğu Karadeniz Kültür Envanteri Projesi – Yerel Sözlük (karadeniz.gov.tr);https://karadeniz.gov.tr/yerel-sozluk-7/#nesne0;doğrulanmadı;
+30;Batoma;Trabzon;Tahta taban döşemesi;Wooden floorboards;;;Doğu Karadeniz Kültür Envanteri Projesi – Yerel Sözlük (karadeniz.gov.tr);https://karadeniz.gov.tr/yerel-sozluk-7/#nesne0;doğrulanmadı;
+31;Becit;Trabzon;Çetin, önemli, acele yapılması gereken iş;Urgent;;;Doğu Karadeniz Kültür Envanteri Projesi – Yerel Sözlük (karadeniz.gov.tr);https://karadeniz.gov.tr/yerel-sozluk-7/#nesne0;doğrulanmadı;
+32;Bedelleşmek;Ordu;Zıt, aykırı konuşmak;Contradicting one another;;;Doğu Karadeniz Kültür Envanteri Projesi – Yerel Sözlük (karadeniz.gov.tr);https://karadeniz.gov.tr/yerel-sozluk-6/#nesne0;doğrulanmadı;
+33;Behni;Giresun;Ahırda hayvanlara yem verilen bölüm;Animal feeding through;;;Doğu Karadeniz Kültür Envanteri Projesi – Yerel Sözlük (karadeniz.gov.tr);https://karadeniz.gov.tr/yerel-sozluk-5/#nesne0;doğrulanmadı;
+34;Bıran;Giresun;Çatal;Fork;;;Doğu Karadeniz Kültür Envanteri Projesi – Yerel Sözlük (karadeniz.gov.tr);https://karadeniz.gov.tr/yerel-sozluk-5/#nesne0;doğrulanmadı;
+35;Biron;Ordu;Yarından sonraki gün;The day after tomorrow;;;Doğu Karadeniz Kültür Envanteri Projesi – Yerel Sözlük (karadeniz.gov.tr);https://karadeniz.gov.tr/yerel-sozluk-6/#nesne0;doğrulanmadı;
+36;Böce;Ordu;Fasulye;Beans;;;Doğu Karadeniz Kültür Envanteri Projesi – Yerel Sözlük (karadeniz.gov.tr);https://karadeniz.gov.tr/yerel-sozluk-6/#nesne0;doğrulanmadı;
+37;Börtdüme;Giresun;Sebzeleri haşlamak;To boil vegetables;;;Doğu Karadeniz Kültür Envanteri Projesi – Yerel Sözlük (karadeniz.gov.tr);https://karadeniz.gov.tr/yerel-sozluk-5/#nesne0;doğrulanmadı;
+38;Çabla;Ordu;Elde yapılmış ayakkabı;Handmade shoes;;;Doğu Karadeniz Kültür Envanteri Projesi – Yerel Sözlük (karadeniz.gov.tr);https://karadeniz.gov.tr/yerel-sozluk-6/#nesne0;doğrulanmadı;
+39;Çavgun;Ordu;Fırtınalı yağmur;Stormy rain;;;Doğu Karadeniz Kültür Envanteri Projesi – Yerel Sözlük (karadeniz.gov.tr);https://karadeniz.gov.tr/yerel-sozluk-6/#nesne0;doğrulanmadı;
+40;Çayan;Ordu;Kızak;Sled;;;Doğu Karadeniz Kültür Envanteri Projesi – Yerel Sözlük (karadeniz.gov.tr);https://karadeniz.gov.tr/yerel-sozluk-6/#nesne0;doğrulanmadı;
+41;Çevel;Ordu;Verimsiz;Infertile;;;Doğu Karadeniz Kültür Envanteri Projesi – Yerel Sözlük (karadeniz.gov.tr);https://karadeniz.gov.tr/yerel-sozluk-6/#nesne0;doğrulanmadı;
+42;Çıltılık;Ordu;Ağaçları küçük orman;Small wooded forest;;;Doğu Karadeniz Kültür Envanteri Projesi – Yerel Sözlük (karadeniz.gov.tr);https://karadeniz.gov.tr/yerel-sozluk-6/#nesne0;doğrulanmadı;
+43;Çöte;Ordu;Fındık sepeti;Hazelnut-picking busket;;;Doğu Karadeniz Kültür Envanteri Projesi – Yerel Sözlük (karadeniz.gov.tr);https://karadeniz.gov.tr/yerel-sozluk-6/#nesne0;doğrulanmadı;
+44;Çaça;Rize;Uzun aralıklı fındık çubuklarından yaprak taşıma sepeti;Carrying basket;;;Doğu Karadeniz Kültür Envanteri Projesi – Yerel Sözlük (karadeniz.gov.tr);https://karadeniz.gov.tr/yerel-sozluk-2/#nesne0;doğrulanmadı;
+45;Çağa;Giresun;Bebek;baby;;;Doğu Karadeniz Kültür Envanteri Projesi – Yerel Sözlük (karadeniz.gov.tr);https://karadeniz.gov.tr/yerel-sozluk-5/#nesne0;doğrulanmadı;
+46;Çakıldak;Giresun;Ham, olmamış;Unripe;;;Doğu Karadeniz Kültür Envanteri Projesi – Yerel Sözlük (karadeniz.gov.tr);https://karadeniz.gov.tr/yerel-sozluk-5/#nesne0;doğrulanmadı;
+47;Çebiş;Giresun;Bir yaşındaki keçi;Yearling goat;;;Doğu Karadeniz Kültür Envanteri Projesi – Yerel Sözlük (karadeniz.gov.tr);https://karadeniz.gov.tr/yerel-sozluk-5/#nesne0;doğrulanmadı;
+48;Çet;Giresun;Kemençe yayı;Kemenche bow;;;Doğu Karadeniz Kültür Envanteri Projesi – Yerel Sözlük (karadeniz.gov.tr);https://karadeniz.gov.tr/yerel-sozluk-5/#nesne0;doğrulanmadı;
+49;Çimmek;Giresun;Banyo yapmak;to bath;;;Doğu Karadeniz Kültür Envanteri Projesi – Yerel Sözlük (karadeniz.gov.tr);https://karadeniz.gov.tr/yerel-sozluk-5/#nesne0;doğrulanmadı;
+50;Çömen;Giresun;Otluk;Grass;;;Doğu Karadeniz Kültür Envanteri Projesi – Yerel Sözlük (karadeniz.gov.tr);https://karadeniz.gov.tr/yerel-sozluk-5/#nesne0;doğrulanmadı;

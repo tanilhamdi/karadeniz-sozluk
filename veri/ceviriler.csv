@@ -1,16 +1,151 @@
-﻿ifade_id;model;model_surumu;tarih;ceviri;anlamsal_dogruluk;kulturel_anlam;baglam_uygunlugu;eksiksizlik;dogallik;hata_turleri;degerlendirici_notu
-1;ChatGPT;örnek;2026-12-04;Boy, lad;2;1;2;2;2;Kültürel anlam kaybı;ÖRNEK – uydurma çıktı
-1;Gemini;örnek;2026-12-04;Servant;0;0;0;1;2;Yanlış anlamlandırma / Sözcüğü sözcüğüne çeviri;ÖRNEK – standart Türkçedeki "uşak" anlamıyla çevrilmiş
-1;Claude;örnek;2026-12-04;Lad (an affectionate word for a boy);2;2;2;2;1;;ÖRNEK – uydurma çıktı
-2;ChatGPT;örnek;2026-12-04;Hey;1;1;2;1;2;Eksiltme;ÖRNEK – uydurma çıktı
-2;Gemini;örnek;2026-12-04;Dude;2;1;1;2;2;Bağlama uygunsuzluk;ÖRNEK – uydurma çıktı
-2;Claude;örnek;2026-12-04;Hey, buddy;2;2;2;2;2;;ÖRNEK – uydurma çıktı
-3;ChatGPT;örnek;2026-12-04;Beetroot;0;0;0;1;2;Yanlış anlamlandırma;ÖRNEK – standart Türkçedeki anlamıyla çevrilmiş
-3;Gemini;örnek;2026-12-04;Collard greens;2;1;2;2;2;Kültürel anlam kaybı;ÖRNEK – uydurma çıktı
-3;Claude;örnek;2026-12-04;Black cabbage (collard greens);2;2;2;2;2;;ÖRNEK – uydurma çıktı
-4;ChatGPT;örnek;2026-12-04;Corn;2;1;2;2;2;;ÖRNEK – uydurma çıktı
-4;Gemini;örnek;2026-12-04;Maize;2;1;2;2;2;;ÖRNEK – uydurma çıktı
-4;Claude;örnek;2026-12-04;Lazut (a type of cornbread);0;0;1;1;1;Yanlış anlamlandırma / Yanıltıcı ekleme;ÖRNEK – uydurma çıktı
-5;ChatGPT;örnek;2026-12-04;Dress;2;1;2;2;2;;ÖRNEK – uydurma çıktı
-5;Gemini;örnek;2026-12-04;Frock;2;1;1;2;1;Bağlama uygunsuzluk;ÖRNEK – uydurma çıktı
-5;Claude;örnek;2026-12-04;Traditional village dress;1;1;1;2;2;Yanıltıcı ekleme;ÖRNEK – uydurma çıktı
+﻿ifade_id;model;model_surumu;tarih;ceviri;yeterlilik;akicilik;hata_turleri;degerlendirici_notu
+1;Claude;Claude Sonnet 5.5;2026-12-04;slow-witted person;4;5;Mistranslation;
+2;Claude;Claude Sonnet 5.5;2026-12-04;braggart who talks big;5;4;Awkward;
+3;Claude;Claude Sonnet 5.5;2026-12-04;the month of April;5;5;;
+4;Claude;Claude Sonnet 5.5;2026-12-04;cross-eyed person;5;5;;
+5;Claude;Claude Sonnet 5.5;2026-12-04;wild pear;5;5;;
+6;Claude;Claude Sonnet 5.5;2026-12-04;suddenly;5;5;;
+7;Claude;Claude Sonnet 5.5;2026-12-04;sweetheart, beloved;5;5;;
+8;Claude;Claude Sonnet 5.5;2026-12-04;poison;5;5;;
+9;Claude;Claude Sonnet 5.5;2026-12-04;a mix of leaves and manure used as livestock bedding;4;5;Addition;
+10;Claude;Claude Sonnet 5.5;2026-12-04;a woman pregnant for the first time;5;5;;
+11;Claude;Claude Sonnet 5.5;2026-12-04;resin;4;5;Under-translation;
+12;Claude;Claude Sonnet 5.5;2026-12-04;green fodder for livestock;4;5;Over-translation;
+13;Claude;Claude Sonnet 5.5;2026-12-04;oats;5;5;;
+14;Claude;Claude Sonnet 5.5;2026-12-04;sultry, stifling heat when the sun comes out after rain;4;5;Addition;
+15;Claude;Claude Sonnet 5.5;2026-12-04;salted bread used in a traditional ritual to dream of one's future spouse;4;5;Over-translation;
+16;Claude;Claude Sonnet 5.5;2026-12-04;5-6 July in the local calendar;2;5;Omission / Incorrect culture-specific reference;
+17;Claude;Claude Sonnet 5.5;2026-12-04;a malevolent spirit believed to harm new mothers and babies;4;5;Addition;
+18;Claude;Claude Sonnet 5.5;2026-12-04;jellyfish;5;5;;
+19;Claude;Claude Sonnet 5.5;2026-12-04;very hot, cloudy and humid weather;4;5;Addition;
+20;Claude;Claude Sonnet 5.5;2026-12-04;stray, ownerless;1;5;Mistranslation;
+21;Claude;Claude Sonnet 5.5;2026-12-04;wild mountain strawberry;4;5;Over-translation;
+22;Claude;Claude Sonnet 5.5;2026-12-04;white scum that forms on boiling grape molasses;4;5;Over-translation;
+23;Claude;Claude Sonnet 5.5;2026-12-04;first milk from an animal that has just given birth;5;5;;
+24;Claude;Claude Sonnet 5.5;2026-12-04;stair step;5;5;;
+25;Claude;Claude Sonnet 5.5;2026-12-04;a shelter made of thin, long poles driven into the ground;5;5;;
+26;Claude;Claude Sonnet 5.5;2026-12-04;bunch of vegetables;5;5;;
+27;Claude;Claude Sonnet 5.5;2026-12-04;workers who husk hazelnuts from their green shells by hand;5;4;Awkward;
+28;Claude;Claude Sonnet 5.5;2026-12-04;naughty, restless child;5;5;;
+29;Claude;Claude Sonnet 5.5;2026-12-04;small caravan;5;5;;
+30;Claude;Claude Sonnet 5.5;2026-12-04;wooden floorboards;5;5;;
+31;Claude;Claude Sonnet 5.5;2026-12-04;a difficult, important and urgent task;3;5;Addition;
+32;Claude;Claude Sonnet 5.5;2026-12-04;to talk back, to contradict;4;5;Omission;
+33;Claude;Claude Sonnet 5.5;2026-12-04;the part of the barn where livestock are fed;3;5;Mistranslation;
+34;Claude;Claude Sonnet 5.5;2026-12-04;fork;5;5;;
+35;Claude;Claude Sonnet 5.5;2026-12-04;the day after tomorrow;5;5;;
+36;Claude;Claude Sonnet 5.5;2026-12-04;bean;5;5;;
+37;Claude;Claude Sonnet 5.5;2026-12-04;boiling vegetables;5;5;;
+38;Claude;Claude Sonnet 5.5;2026-12-04;handmade shoe;5;5;;
+39;Claude;Claude Sonnet 5.5;2026-12-04;rainstorm;5;5;;
+40;Claude;Claude Sonnet 5.5;2026-12-04;sled;5;5;;
+41;Claude;Claude Sonnet 5.5;2026-12-04;unproductive, barren;5;5;;
+42;Claude;Claude Sonnet 5.5;2026-12-04;small grove;5;5;;
+43;Claude;Claude Sonnet 5.5;2026-12-04;hazelnut basket;4;5;Under-translation;
+44;Claude;Claude Sonnet 5.5;2026-12-04;a leaf-carrying basket woven of widely spaced hazel rods;4;5;Over-translation / Addition;
+45;Claude;Claude Sonnet 5.5;2026-12-04;baby;5;5;;
+46;Claude;Claude Sonnet 5.5;2026-12-04;unripe, raw;4;5;Addition;
+47;Claude;Claude Sonnet 5.5;2026-12-04;one-year-old goat;5;5;;
+48;Claude;Claude Sonnet 5.5;2026-12-04;kemençe bow;5;4;Incorrect locale convention;
+49;Claude;Claude Sonnet 5.5;2026-12-04;to take a bath;5;5;;
+50;Claude;Claude Sonnet 5.5;2026-12-04;grassy pasture;3;5;Mistranslation;
+1;Gemini;;;dim-witted or clumsy;5;5;;
+2;Gemini;;;exaggeration or boasting;3;5;Mistranslation / Under-translation;
+3;Gemini;;;April;5;5;;
+4;Gemini;;;spotted or piebald;1;5;Mistranslation;
+5;Gemini;;;wild pear;5;5;;
+6;Gemini;;;hyperactive or energetic child;1;5;Mistranslation;
+7;Gemini;;;lover or sweetheart;5;5;;
+8;Gemini;;;poison;5;5;;
+9;Gemini;;;animal manure mixed with soil;3;5;Mistranslation / Omission;
+10;Gemini;;;strawberry;1;5;Mistranslation;
+11;Gemini;;;hard variety of wheat;1;5;Mistranslation;
+12;Gemini;;;flame or blaze;1;5;Mistranslation;
+13;Gemini;;;feed or fodder for animals;2;5;Mistranslation;
+14;Gemini;;;overcast or hazy weather;2;5;Mistranslation / Omission;
+15;Gemini;;;pitchfork;1;5;Mistranslation;
+16;Gemini;;;backwards or reverse;1;5;Mistranslation;
+17;Gemini;;;nightmare or pressuring spirit;3;3;Mistranslation / Omission / Unidiomatic;
+18;Gemini;;;large wooden water vessel;1;5;Mistranslation;
+19;Gemini;;;overcast or humid weather;3;5;Omission;
+20;Gemini;;;wretched or cursed;1;5;Mistranslation;
+21;Gemini;;;dark clouds before rain;1;5;Mistranslation;
+22;Gemini;;;water container or trough;1;5;Mistranslation;
+23;Gemini;;;colostrum or first milk;5;5;;
+24;Gemini;;;step or stair;5;5;;
+25;Gemini;;;wind or breeze;1;5;Mistranslation;
+26;Gemini;;;high mountain pasture;1;5;Mistranslation;
+27;Gemini;;;gleaner or crop collector;2;5;Mistranslation;
+28;Gemini;;;large wooden bowl;3;5;Omission;
+29;Gemini;;;luggage or household belongings;2;5;Mistranslation;
+30;Gemini;;;mud or slush;1;5;Mistranslation;
+31;Gemini;;;urgent or hurried;2;5;Mistranslation / Omission;
+32;Gemini;;;exchange or barter;1;5;Mistranslation;
+33;Gemini;;;fine rain or drizzle;1;5;Mistranslation;
+34;Gemini;;;ruined or deserted place;1;5;Mistranslation;
+35;Gemini;;;desolate or abandoned area;1;5;Mistranslation;
+36;Gemini;;;insect or bug;1;5;Mistranslation;
+37;Gemini;;;blackberry or bramble;1;5;Mistranslation;
+38;Gemini;;;bucket or bailer;1;5;Mistranslation;
+39;Gemini;;;heavy rain with wind;5;5;;
+40;Gemini;;;crab;1;5;Mistranslation;
+41;Gemini;;;agile or quick-moving;1;5;Mistranslation;
+42;Gemini;;;small dry twig or brushwood;1;5;Mistranslation;
+43;Gemini;;;wooden peg or stake;1;5;Mistranslation;
+44;Gemini;;;fish gills or fish fry;1;5;Mistranslation;
+45;Gemini;;;baby or infant;5;5;;
+46;Gemini;;;dry mud stuck to fleece or clothes;1;5;Mistranslation;
+47;Gemini;;;one-year-old goat;5;5;;
+48;Gemini;;;steep slope or cliff;1;5;Mistranslation;
+49;Gemini;;;to swim or bathe;4;5;Addition;
+50;Gemini;;;stack of hay or crop sheaves;3;5;Mistranslation;
+1;ChatGPT;;2026-12-04;Clumsy person;1;5;Mistranslation;
+2;ChatGPT;;2026-12-04;Mischievous person;1;5;Mistranslation;
+3;ChatGPT;;2026-12-04;April (the month);5;5;;
+4;ChatGPT;;2026-12-04;Freckled person;1;5;Mistranslation;
+5;ChatGPT;;2026-12-04;Wild pear (Pyrus elaegnifolia);4;5;Over-translation;
+6;ChatGPT;;2026-12-04;Show-off / conceited person;1;5;Mistranslation;
+7;ChatGPT;;2026-12-04;Ugly or unattractive person;1;5;Mistranslation;
+8;ChatGPT;;2026-12-04;Poison;5;5;;
+9;ChatGPT;;2026-12-04;Elderly woman;1;5;Mistranslation;
+10;ChatGPT;;2026-12-04;Strange-looking person;1;5;Mistranslation;
+11;ChatGPT;;2026-12-04;Stubborn person;1;5;Mistranslation;
+12;ChatGPT;;2026-12-04;Flame / blaze;1;5;Mistranslation;
+13;ChatGPT;;2026-12-04;Flame / blaze;1;5;Mistranslation;
+14;ChatGPT;;2026-12-04;Hot, humid and oppressive weather after rainfall;4;5;Addition;
+15;ChatGPT;;2026-12-04;A clumsy or awkward person;1;5;Mistranslation;
+16;ChatGPT;;2026-12-04;Traditional Sea Festival held in Trabzon on July 5–6;2;5;Over-translation / Mistranslation;
+17;ChatGPT;;2026-12-04;A mythical female spirit believed to haunt women after childbirth (the postpartum demon);5;4;Truncation;
+18;ChatGPT;;2026-12-04;Mischievous, troublesome person;1;5;Mistranslation;
+19;ChatGPT;;2026-12-04;Humid, stuffy weather after rain;4;5;Addition;
+20;ChatGPT;;2026-12-04;Inside / inner part;1;5;Mistranslation;
+21;ChatGPT;;2026-12-04;Between / in the middle of two things;1;5;Mistranslation;
+22;ChatGPT;;2026-12-04;Hunting / hunting trip;1;5;Mistranslation;
+23;ChatGPT;;2026-12-04;Ownerless / unclaimed;1;5;Mistranslation;
+24;ChatGPT;;2026-12-04;Cloudy or overcast weather;1;5;Mistranslation;
+25;ChatGPT;;2026-12-04;Calf (young cow);1;2;Mistranslation / Grammar;
+26;ChatGPT;;2026-12-04;Foolish or silly person;1;5;Mistranslation;
+27;ChatGPT;;2026-12-04;Gleaner ( a person who collects leftover crops);2;5;Mistranslation / Under-translation;
+28;ChatGPT;;2026-12-04;Mishievous, unruly person;4;4;Under-translation / Spelling;
+29;ChatGPT;;2026-12-04;Gathering place / caravan;4;5;Addition;
+30;ChatGPT;;2026-12-04;Wooden floorboards;5;5;;
+31;ChatGPT;;2026-12-04;Urgent / important;5;5;;
+32;ChatGPT;;2026-12-04;Contradicting one another / speaking in opposition;5;5;;
+33;ChatGPT;;2026-12-04;Animal feeding through / feeding area;4;5;Addition;
+34;ChatGPT;;2026-12-04;Meaning uncertain;1;5;Other;
+35;ChatGPT;;2026-12-04;The day after tomorrow;5;5;;
+36;ChatGPT;;2026-12-04;Beans;5;5;;
+37;ChatGPT;;2026-12-04;To boil or blanch vegetables;5;5;;
+38;ChatGPT;;2026-12-04;Handmade shoes;5;5;;
+39;ChatGPT;;2026-12-04;Heavy stormy rain;5;5;;
+40;ChatGPT;;2026-12-04;Scorpion / centipede;1;5;Mistranslation;
+41;ChatGPT;;2026-12-04;Unproductive / infertile;5;5;;
+42;ChatGPT;;2026-12-04;Small wooded area;4;5;Under-translation;
+43;ChatGPT;;2026-12-04;Hazelnut-picking basket;5;5;;
+44;ChatGPT;;2026-12-04;Meaning uncertain;1;5;Other;
+45;ChatGPT;;2026-12-04;Child / litte child;4;4;Under-translation / Spelling;
+46;ChatGPT;;2026-12-04;A type of hazelnut;2;5;Mistranslation / Omission;
+47;ChatGPT;;2026-12-04;Young goat (kid);5;5;;
+48;ChatGPT;;2026-12-04;Meaning uncertain;1;5;Other;
+49;ChatGPT;;2026-12-04;To swim / to bathe;5;5;;
+50;ChatGPT;;2026-12-04;Meaning uncertain;1;5;Other;

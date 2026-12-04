@@ -9,29 +9,53 @@
 const MODELLER = ['ChatGPT', 'Gemini', 'Claude'];
 const MODEL_RENK = { ChatGPT: 'var(--m-chatgpt)', Gemini: 'var(--m-gemini)', Claude: 'var(--m-claude)' };
 
+/* Puanlama: TAUS tarzı 1–5 ölçek, iki ölçüt */
 const OLCUTLER = [
-  { anahtar: 'anlamsal_dogruluk', ad: 'Anlamsal doğruluk',
-    aciklama: 'Çevirinin kaynak ifadenin temel anlamını doğru biçimde aktarıp aktarmadığı.' },
-  { anahtar: 'kulturel_anlam', ad: 'Kültürel anlamın korunması',
-    aciklama: 'İfadedeki kültürel unsurların ve yöreye özgü anlamların hedef dile ne ölçüde yansıtıldığı.' },
-  { anahtar: 'baglam_uygunlugu', ad: 'Bağlama uygunluk',
-    aciklama: 'Çevirinin ifadenin kullanım bağlamına ve amaçlanan anlama uygun olup olmadığı.' },
-  { anahtar: 'eksiksizlik', ad: 'Eksiksizlik',
-    aciklama: 'Kaynak ifadedeki anlamlı unsurların korunup korunmadığı, bir unsurun atlanıp atlanmadığı.' },
-  { anahtar: 'dogallik', ad: 'İngilizcede doğallık',
-    aciklama: 'İngilizce çevirinin anlaşılır, akıcı ve doğal olup olmadığı.' },
+  { anahtar: 'yeterlilik', ad: 'Anlam aktarımı', en: 'Adequacy',
+    aciklama: 'Kaynak ifadenin anlamının çeviriye ne ölçüde aktarıldığı.',
+    etiketler: ['', 'Hiç aktarılmamış', 'Az aktarılmış', 'Kısmen aktarılmış', 'Çoğu aktarılmış', 'Tamamı aktarılmış'] },
+  { anahtar: 'akicilik', ad: 'Akıcılık', en: 'Fluency',
+    aciklama: 'Çevirinin İngilizce olarak ne kadar doğal, akıcı ve dil bilgisi açısından doğru olduğu.',
+    etiketler: ['', 'Anlaşılmaz', 'Akıcı değil', 'Ana dil düzeyinde değil', 'İyi', 'Kusursuz'] },
 ];
+const PUAN_EN_AZ = 1;
+const PUAN_EN_COK = 5;
 
-const HATA_TURLERI = [
-  { ad: 'Yanlış anlamlandırma', aciklama: 'İfadeye kaynaktakinden farklı bir anlam yüklenmesi.' },
-  { ad: 'Sözcüğü sözcüğüne çeviri', aciklama: 'Bileşenlerin tek tek çevrilip ifadenin bütünsel anlamının kaçırılması.' },
-  { ad: 'Kültürel anlam kaybı', aciklama: 'Temel anlam aktarılsa da yöreye özgü çağrışım ve kültürel yükün kaybolması.' },
-  { ad: 'Eksiltme', aciklama: 'Kaynaktaki anlamlı bir unsurun çeviride atlanması.' },
-  { ad: 'Yanıltıcı ekleme', aciklama: 'Kaynakta bulunmayan, okuru yanıltabilecek bilgi eklenmesi.' },
-  { ad: 'Bağlama uygunsuzluk', aciklama: 'Çevirinin üslup veya kullanım bağlamı bakımından uymaması.' },
-];
+/* Hata türleri: tabloda İngilizce (MQM terimleri), sitede Türkçe gösterilir */
+const HATA_TR = {
+  mistranslation: 'Yanlış çeviri',
+  omission: 'Eksiltme',
+  addition: 'Ekleme',
+  'under-translation': 'Eksik aktarım',
+  'over-translation': 'Aşırı aktarım',
+  'literal translation': 'Sözcüğü sözcüğüne çeviri',
+  'cultural loss': 'Kültürel anlam kaybı',
+  'terminology error': 'Terim hatası',
+  terminology: 'Terim hatası',
+  'grammar error': 'Dil bilgisi hatası',
+  grammar: 'Dil bilgisi hatası',
+  'unnatural expression': 'Doğal olmayan ifade',
+  awkward: 'Yapay üslup',
+  unidiomatic: 'Deyime aykırı kullanım',
+  'incorrect culture-specific reference': 'Hatalı kültürel gönderme',
+  'incorrect locale convention': 'Yerel yazım kuralı hatası',
+  spelling: 'Yazım hatası',
+  truncation: 'Kesik çeviri',
+  other: 'Diğer',
+};
+const HATA_ACIKLAMA = {
+  'Yanlış çeviri': 'İfadeye kaynaktakinden farklı bir anlam yüklenmesi.',
+  'Eksiltme': 'Kaynaktaki anlamlı bir unsurun çeviride atlanması.',
+  'Ekleme': 'Kaynakta bulunmayan bilginin çeviriye eklenmesi.',
+  'Eksik aktarım': 'Anlamın daha genel ya da daha dar bir karşılıkla verilmesi.',
+  'Aşırı aktarım': 'Çevirinin kaynaktan daha ayrıntılı ya da özel olması.',
+  'Hatalı kültürel gönderme': 'Kültüre özgü bir unsurun yanlış ya da eksik aktarılması.',
+  'Yapay üslup': 'Anlam doğru olsa da ifadenin İngilizcede yapay durması.',
+  'Yazım hatası': 'Yazım yanlışı.',
+  'Diğer': 'Diğer kategorilere girmeyen durumlar (ör. modelin çeviri vermemesi).',
+};
+const hataAdi = (en) => HATA_TR[sadelestir(en)] || en;
 
-const PUAN_AD = ['Yetersiz', 'Kısmen', 'Yeterli'];
 const SITE_ADI = 'Karadeniz Yöresel İfadeler Sözlüğü';
 
 /* ---------- Veri deposu ---------- */
@@ -154,15 +178,14 @@ function puanOku(s) {
   const t = String(s ?? '').trim().replace(',', '.');
   if (t === '') return null;
   const n = Number(t);
-  return Number.isFinite(n) && n >= 0 && n <= 2 ? n : null;
+  return Number.isFinite(n) && n >= PUAN_EN_AZ && n <= PUAN_EN_COK ? n : null;
 }
 
 function hatalariOku(s) {
   return String(s ?? '')
     .split(/[;,/|\n]+/)
     .map((x) => x.trim())
-    .filter(Boolean)
-    .map((x) => HATA_TURLERI.find((t) => sadelestir(t.ad) === sadelestir(x))?.ad || x);
+    .filter((x) => x && sadelestir(x) !== 'none');
 }
 
 function veriyiKur(ifSatirlar, cevSatirlar) {
@@ -177,20 +200,20 @@ function veriyiKur(ifSatirlar, cevSatirlar) {
       ornek: r.ornek_cumle || '',
       ornekCeviri: r.ornek_cumle_ingilizce || '',
       kaynak: r.kaynak || '',
+      kaynakUrl: /^https?:\/\//.test(r.kaynak_url || '') ? r.kaynak_url : '',
       durum: durumBelirle(r.durum),
       not: r.not || '',
     }));
   veri.ifadeler.forEach((f) => {
     f.ara = sadelestir([f.ifade, f.anlam, f.karsilik, f.yore, f.ornek, f.ornekCeviri].join(' '));
   });
-  veri.sirali = [...veri.ifadeler].sort((a, b) => a.ifade.localeCompare(b.ifade, 'tr'));
+  veri.sirali = [...veri.ifadeler].sort((a, b) => a.ifade.localeCompare(b.ifade, 'tr') || Number(a.id) - Number(b.id));
 
   veri.ceviriler = cevSatirlar
     .filter((r) => (r.ifade_id || '').trim() && (r.model || '').trim())
     .map((r) => {
       const puanlar = {};
       OLCUTLER.forEach((o) => { puanlar[o.anahtar] = puanOku(r[o.anahtar]); });
-      const degerler = Object.values(puanlar);
       return {
         ifadeId: r.ifade_id.trim(),
         model: modelBelirle(r.model),
@@ -198,7 +221,7 @@ function veriyiKur(ifSatirlar, cevSatirlar) {
         tarih: r.tarih || '',
         ceviri: r.ceviri || '',
         puanlar,
-        toplam: degerler.every((x) => x != null) ? degerler.reduce((a, b) => a + b, 0) : null,
+        ana: puanlar[OLCUTLER[0].anahtar],
         hatalar: hatalariOku(r.hata_turleri),
         not: r.degerlendirici_notu || '',
       };
@@ -216,12 +239,14 @@ function veriyiKur(ifSatirlar, cevSatirlar) {
   veri.yoreler = [...new Set(veri.ifadeler.flatMap((f) => f.yore.split(',').map((s) => s.trim()).filter(Boolean)))]
     .sort((a, b) => a.localeCompare(b, 'tr'));
   veri.ornekVar = veri.ifadeler.some((f) => f.durum === 'ornek');
+  veri.dogrulanmamisVar = veri.ifadeler.some((f) => f.durum !== 'dogrulandi');
   veri.yuklendi = true;
 }
 
+/** Bir ifadenin tüm modellerdeki ortalama anlam aktarımı puanı */
 function ifadeOrtalamasi(id) {
   const c = veri.ifadeyeGore.get(id) || {};
-  return ortalama(Object.values(c).map((x) => x.toplam));
+  return ortalama(Object.values(c).map((x) => x.ana));
 }
 
 /* ==========================================================
@@ -287,16 +312,29 @@ function durumRozeti(d) {
   return '<span class="rozet rozet-uyari">Doğrulanmadı</span>';
 }
 
-function puanEtiketi(p) {
+function puanSinifi(p) {
+  if (p == null) return 'puan-yok';
+  return p <= 2 ? 'puan-0' : p < 4 ? 'puan-1' : 'puan-2';
+}
+
+function puanEtiketi(p, olcut) {
   if (p == null) return '<span class="puan puan-yok">—</span>';
-  const r = Math.max(0, Math.min(2, Math.round(p)));
-  return `<span class="puan puan-${r}">${sayi(p, p % 1 ? 1 : 0)} · ${PUAN_AD[r]}</span>`;
+  const etiket = olcut.etiketler[Math.round(p)] || '';
+  return `<span class="puan ${puanSinifi(p)}">${sayi(p, p % 1 ? 1 : 0)} · ${h(etiket)}</span>`;
+}
+
+function hataCipi(en) {
+  const tr = hataAdi(en);
+  return `<span class="hata-cip" title="${h(en)}">${h(tr)}</span>`;
 }
 
 function ornekUyarisi() {
-  return `<div class="ornek-serit" role="note"><div class="kap">${SIMGE.uyari}
-    <span>Bu sitede şu an <strong>örnek veriler</strong> gösterilmektedir. İfadeler, yapay zekâ çevirileri ve puanlar
-    yalnızca tasarımı göstermek içindir; araştırma sonucu değildir.</span></div></div>`;
+  const metin = veri.ornekVar
+    ? `Bu sitede şu an <strong>örnek veriler</strong> gösterilmektedir. İfadeler, yapay zekâ çevirileri ve puanlar
+       yalnızca tasarımı göstermek içindir; araştırma sonucu değildir.`
+    : `<strong>Ön sonuçlar.</strong> Referans çeviriler ve puanlar henüz doğrulanmamıştır; değerlendirme sürmektedir.
+       Buradaki bilgiler kesin sonuç olarak kullanılmamalıdır.`;
+  return `<div class="ornek-serit" role="note"><div class="kap">${SIMGE.uyari}<span>${metin}</span></div></div>`;
 }
 
 function cubuk(etiket, deger, enFazla, renkDeger, basamak = 2) {
@@ -310,8 +348,8 @@ function cubuk(etiket, deger, enFazla, renkDeger, basamak = 2) {
 }
 
 function olcekSatiri(enFazla) {
-  const adimlar = enFazla === 10 ? [0, 2, 4, 6, 8, 10] : [0, 0.5, 1, 1.5, 2];
-  return `<div class="cubuk-olcek" aria-hidden="true"><span></span><span>${adimlar.map((a) => `<i>${sayi(a, a % 1 ? 1 : 0)}</i>`).join('')}</span><span></span></div>`;
+  const adimlar = Array.from({ length: enFazla + 1 }, (_, i) => i);
+  return `<div class="cubuk-olcek" aria-hidden="true"><span></span><span>${adimlar.map((a) => `<i>${a}</i>`).join('')}</span><span></span></div>`;
 }
 
 function lejant(modeller) {
@@ -349,7 +387,7 @@ function manzaraSVG() {
 function anaSayfa() {
   const n = veri.ifadeler.length;
   const c = veri.ceviriler.filter((x) => x.ceviri).length;
-  const p = veri.ceviriler.filter((x) => x.toplam != null).length;
+  const p = veri.ceviriler.filter((x) => x.ana != null).length;
   return `
   <section class="kahraman">
     ${manzaraSVG()}
@@ -437,7 +475,7 @@ function maddeKarti(f) {
   const cev = veri.ifadeyeGore.get(f.id) || {};
   const puanlar = veri.modeller
     .filter((m) => cev[m])
-    .map((m) => `<span class="mini-puan" style="--renk:${renk(m)}"><b>${h(m)}</b>${cev[m].toplam == null ? '—' : sayi(cev[m].toplam, 0)}</span>`)
+    .map((m) => `<span class="mini-puan" style="--renk:${renk(m)}"><b>${h(m)}</b>${cev[m].ana == null ? '—' : sayi(cev[m].ana, 0)}</span>`)
     .join('');
   return `<li><a class="madde-kart" href="#/ifade/${encodeURIComponent(f.id)}">
     <div class="mk-ust">
@@ -447,7 +485,7 @@ function maddeKarti(f) {
     </div>
     <p class="mk-anlam">${h(f.anlam) || '<em>Açıklama girilmemiş</em>'}</p>
     ${f.karsilik ? `<p class="mk-en" lang="en">${h(f.karsilik)}</p>` : ''}
-    ${puanlar ? `<div class="mk-puan" aria-label="Yapay zekâ toplam puanları (10 üzerinden)">${puanlar}</div>` : ''}
+    ${puanlar ? `<div class="mk-puan" aria-label="Anlam aktarımı puanları (5 üzerinden)">${puanlar}</div>` : ''}
   </a></li>`;
 }
 
@@ -499,13 +537,13 @@ function modelKarti(m, c) {
   return `<article class="model-kart" style="--renk:${renk(m)}">
     <header>
       <h3>${h(m)}</h3>
-      <span class="toplam-puan">${c.toplam == null ? '—' : sayi(c.toplam, c.toplam % 1 ? 1 : 0)}<small>/10</small></span>
+      <span class="toplam-puan" title="${h(OLCUTLER[0].ad)}">${c.ana == null ? '—' : sayi(c.ana, c.ana % 1 ? 1 : 0)}<small>/${PUAN_EN_COK}</small></span>
     </header>
     <p class="ceviri-metin" lang="en">${c.ceviri ? '“' + h(c.ceviri) + '”' : '<em>Çeviri metni girilmemiş</em>'}</p>
     <dl class="olcut-liste">
-      ${OLCUTLER.map((o) => `<div><dt>${h(o.ad)}</dt><dd>${puanEtiketi(c.puanlar[o.anahtar])}</dd></div>`).join('')}
+      ${OLCUTLER.map((o) => `<div><dt>${h(o.ad)}</dt><dd>${puanEtiketi(c.puanlar[o.anahtar], o)}</dd></div>`).join('')}
     </dl>
-    ${c.hatalar.length ? `<div class="hata-cipler" aria-label="Hata türleri">${c.hatalar.map((x) => `<span class="hata-cip">${h(x)}</span>`).join('')}</div>` : ''}
+    ${c.hatalar.length ? `<div class="hata-cipler" aria-label="Hata türleri">${c.hatalar.map(hataCipi).join('')}</div>` : ''}
     ${c.not ? `<p class="deg-not">${h(c.not)}</p>` : ''}
     <footer>${[c.surum && 'Sürüm: ' + h(c.surum), c.tarih && 'Tarih: ' + h(c.tarih)].filter(Boolean).join(' · ') || 'Sürüm/tarih bilgisi girilmemiş'}</footer>
   </article>`;
@@ -550,6 +588,7 @@ function ifadeSayfasi([id]) {
       <div>
         <h2>Kaynak</h2>
         <p>${h(f.kaynak) || '<em>Kaynak bilgisi girilmemiş</em>'}</p>
+        ${f.kaynakUrl ? `<p class="kucuk"><a href="${h(f.kaynakUrl)}" rel="noopener" target="_blank">Kaynak sayfayı aç ↗</a></p>` : ''}
         ${f.not ? `<p class="kucuk">${h(f.not)}</p>` : ''}
       </div>
     </section>
@@ -558,7 +597,7 @@ function ifadeSayfasi([id]) {
       <h2>Yapay zekâ çevirileri</h2>
       <p class="uyari-ince">${SIMGE.uyari.replace('<svg', '<svg width="18" height="18"')}
         <span>Aşağıdaki çeviriler yapay zekâ sistemlerinin çıktılarıdır; referans çeviri değildir.
-        Puanlar 5 ölçüt × 0–2 puan üzerinden, toplam 10 puandır.</span></p>
+        Puanlar insan değerlendiriciler tarafından 1–5 ölçeğinde verilmiştir (5 en iyi).</span></p>
       <div class="model-izgara">
         ${veri.modeller.filter((m) => cev[m] || MODELLER.includes(m)).map((m) => modelKarti(m, cev[m])).join('')}
       </div>
@@ -573,10 +612,11 @@ function ifadeSayfasi([id]) {
 
 /* ---------- Bulgular ---------- */
 function bulgularSayfasi() {
-  const puanli = veri.ceviriler.filter((c) => c.toplam != null);
+  const ANA = OLCUTLER[0], AKI = OLCUTLER[1];
+  const puanli = veri.ceviriler.filter((c) => c.ana != null);
   const modeller = veri.modeller.filter((m) => veri.ceviriler.some((c) => c.model === m));
   const bas = `<header class="sayfa-baslik"><h1>Bulgular</h1>
-    <p>Tüm grafikler veri dosyasındaki puanlardan otomatik hesaplanır. Yalnızca beş ölçütü de puanlanmış çeviriler dahil edilir.</p></header>`;
+    <p>Tüm grafikler veri dosyasındaki puanlardan otomatik hesaplanır. Puanlar 1–5 ölçeğindedir (5 en iyi).</p></header>`;
 
   if (!puanli.length) {
     return `<section class="kap sayfa">${bas}<div class="bos-durum">Henüz puanlanmış çeviri yok. Puanlar
@@ -584,15 +624,14 @@ function bulgularSayfasi() {
   }
 
   const modelVerisi = modeller.map((m) => {
-    const c = puanli.filter((x) => x.model === m);
-    const toplamlar = c.map((x) => x.toplam);
-    const olcut = {};
-    OLCUTLER.forEach((o) => { olcut[o.anahtar] = ortalama(c.map((x) => x.puanlar[o.anahtar])); });
+    const c = veri.ceviriler.filter((x) => x.model === m);
+    const ana = c.map((x) => x.puanlar[ANA.anahtar]).filter((x) => x != null);
+    const aki = c.map((x) => x.puanlar[AKI.anahtar]).filter((x) => x != null);
+    const dagilim = [1, 2, 3, 4, 5].map((p) => ana.filter((x) => Math.round(x) === p).length);
     return {
-      m, n: c.length, ort: ortalama(toplamlar), ss: standartSapma(toplamlar),
-      min: toplamlar.length ? Math.min(...toplamlar) : null,
-      max: toplamlar.length ? Math.max(...toplamlar) : null,
-      olcut,
+      m, n: ana.length, ana: ortalama(ana), anaSS: standartSapma(ana), aki: ortalama(aki),
+      tam: ana.length ? (dagilim[4] / ana.length) * 100 : null, dagilim,
+      cevirmedi: c.filter((x) => /meaning uncertain|unknown|bilinmiyor/i.test(x.ceviri)).length,
     };
   });
 
@@ -600,76 +639,65 @@ function bulgularSayfasi() {
   const ozet = `<div class="ozet-izgara">${modelVerisi.map((d) => `
     <div class="ozet-kart" style="--renk:${renk(d.m)}">
       <h3>${h(d.m)}</h3>
-      <div class="buyuk-sayi">${sayi(d.ort)}<small> / 10</small></div>
-      <p>Ortalama toplam puan${d.ss != null ? ` · SS ${sayi(d.ss)}` : ''}</p>
-      <p>${d.n} çeviri · en düşük ${sayi(d.min, 0)} · en yüksek ${sayi(d.max, 0)}</p>
+      <div class="buyuk-sayi">${sayi(d.ana)}<small> / 5</small></div>
+      <p>Ortalama anlam aktarımı${d.anaSS != null ? ` · SS ${sayi(d.anaSS)}` : ''}</p>
+      <p>Akıcılık ${sayi(d.aki)} / 5 · ${d.n} çeviri</p>
+      <p>Tamamı doğru aktarılan: <strong>%${sayi(d.tam, 0)}</strong>${d.cevirmedi ? ` · ${d.cevirmedi} ifadede çeviri vermedi` : ''}</p>
     </div>`).join('')}</div>`;
 
-  /* Toplam puan grafiği */
-  const toplamGrafik = `<div class="kutu">
-    <h2>Ortalama toplam çeviri kalitesi</h2>
-    <p class="kutu-aciklama">10 puan üzerinden, sistem başına ortalama.</p>
-    ${modelVerisi.map((d) => cubuk(d.m, d.ort, 10, renk(d.m))).join('')}
-    ${olcekSatiri(10)}
-  </div>`;
-
-  /* Ölçüt bazında */
-  const olcutGrafik = `<div class="kutu">
-    <h2>Ölçüt bazında ortalama puanlar</h2>
-    <p class="kutu-aciklama">Her ölçüt 0 (yetersiz), 1 (kısmen) veya 2 (yeterli) puan alır.</p>
+  /* Ortalama grafikleri */
+  const ortGrafik = `<div class="kutu">
+    <h2>Ortalama puanlar</h2>
+    <p class="kutu-aciklama">Sistem başına ortalama, 5 üzerinden.</p>
     ${lejant(modeller)}
-    ${OLCUTLER.map((o) => `<div class="cubuk-grup"><h3>${h(o.ad)}</h3>
-      ${modelVerisi.map((d) => cubuk(d.m, d.olcut[o.anahtar], 2, renk(d.m))).join('')}</div>`).join('')}
-    ${olcekSatiri(2)}
+    <div class="cubuk-grup"><h3>${h(ANA.ad)} <span class="kucuk">(${ANA.en})</span></h3>
+      ${modelVerisi.map((d) => cubuk(d.m, d.ana, 5, renk(d.m))).join('')}</div>
+    <div class="cubuk-grup"><h3>${h(AKI.ad)} <span class="kucuk">(${AKI.en})</span></h3>
+      ${modelVerisi.map((d) => cubuk(d.m, d.aki, 5, renk(d.m))).join('')}</div>
+    ${olcekSatiri(5)}
   </div>`;
 
-  /* Ek inceleme: kültürel anlam < anlamsal doğruluk? */
-  const ekSatirlar = modelVerisi.map((d) => {
-    const fark = d.olcut.kulturel_anlam != null && d.olcut.anlamsal_dogruluk != null
-      ? d.olcut.kulturel_anlam - d.olcut.anlamsal_dogruluk : null;
-    return `<tr><td><span class="rozet" style="background:color-mix(in srgb, ${renk(d.m)} 14%, white);color:${renk(d.m)}">${h(d.m)}</span></td>
-      <td class="sayi">${sayi(d.olcut.anlamsal_dogruluk)}</td>
-      <td class="sayi">${sayi(d.olcut.kulturel_anlam)}</td>
-      <td class="sayi">${fark == null ? '—' : (fark > 0 ? '+' : '') + sayi(fark)}</td></tr>`;
-  }).join('');
-  const tumAnlam = ortalama(puanli.map((c) => c.puanlar.anlamsal_dogruluk));
-  const tumKultur = ortalama(puanli.map((c) => c.puanlar.kulturel_anlam));
-  const ekInceleme = `<div class="kutu">
-    <h2>Ek inceleme: kültürel anlam ve anlamsal doğruluk</h2>
-    <p class="kutu-aciklama">Kültürel anlamı koruma puanları, anlamsal doğruluk puanlarından daha düşük mü?</p>
-    <div class="tablo-sar"><table>
-      <thead><tr><th>Sistem</th><th class="sayi">Anlamsal</th><th class="sayi">Kültürel</th><th class="sayi">Fark</th></tr></thead>
-      <tbody>${ekSatirlar}
-        <tr><td><strong>Tümü</strong></td><td class="sayi"><strong>${sayi(tumAnlam)}</strong></td>
-        <td class="sayi"><strong>${sayi(tumKultur)}</strong></td>
-        <td class="sayi"><strong>${tumAnlam == null || tumKultur == null ? '—' : ((tumKultur - tumAnlam) > 0 ? '+' : '') + sayi(tumKultur - tumAnlam)}</strong></td></tr>
-      </tbody></table></div>
-    <p class="kucuk">Negatif fark, kültürel anlamın anlamsal doğruluktan daha düşük puanlandığını gösterir.
-      Anlamlılık için eşleştirilmiş bir test (ör. Wilcoxon işaretli sıralar) istatistik yazılımında yapılmalıdır.</p>
+  /* Puan dağılımı */
+  const DAGILIM_RENK = ['#b2452d', '#d98a5f', '#d9b45a', '#8fbf7f', '#2f7d3e'];
+  const dagilimGrafik = `<div class="kutu">
+    <h2>Anlam aktarımı puanlarının dağılımı</h2>
+    <p class="kutu-aciklama">Her sistemin çevirilerinin kaçı hangi puanı aldı?</p>
+    <div class="lejant">${[1, 2, 3, 4, 5].map((p) => `<span style="--renk:${DAGILIM_RENK[p - 1]}"><i></i>${p} · ${h(ANA.etiketler[p])}</span>`).join('')}</div>
+    ${modelVerisi.map((d) => `<div class="dagilim-satir">
+      <span class="cubuk-etiket">${h(d.m)}</span>
+      <span class="dagilim" role="img" aria-label="${h(d.m)}: ${d.dagilim.map((x, i) => `${i + 1} puan ${x} çeviri`).join(', ')}">
+        ${d.dagilim.map((x, i) => x ? `<span style="flex:${x};background:${DAGILIM_RENK[i]}" title="${i + 1} puan: ${x} çeviri">${x}</span>` : '').join('')}
+      </span></div>`).join('')}
   </div>`;
 
   /* Hata türleri */
-  const tumHatalar = [...HATA_TURLERI.map((t) => t.ad),
-    ...new Set(veri.ceviriler.flatMap((c) => c.hatalar).filter((x) => !HATA_TURLERI.some((t) => t.ad === x)))];
-  const hataSay = (m, t) => veri.ceviriler.filter((c) => c.model === m && c.hatalar.includes(t)).length;
-  const enCokHata = Math.max(1, ...tumHatalar.flatMap((t) => modeller.map((m) => hataSay(m, t))));
+  const sayac = new Map();
+  veri.ceviriler.forEach((c) => c.hatalar.forEach((x) => {
+    const tr = hataAdi(x);
+    if (!sayac.has(tr)) sayac.set(tr, { en: x, say: {} });
+    const s = sayac.get(tr).say;
+    s[c.model] = (s[c.model] || 0) + 1;
+  }));
+  const hataSatirlari = [...sayac.entries()]
+    .map(([tr, v]) => ({ tr, en: v.en, degerler: modeller.map((m) => v.say[m] || 0) }))
+    .map((x) => ({ ...x, toplam: x.degerler.reduce((a, b) => a + b, 0) }))
+    .sort((a, b) => b.toplam - a.toplam);
+  const enCokHata = Math.max(1, ...hataSatirlari.flatMap((x) => x.degerler));
   const hataTablo = `<div class="kutu">
     <h2>Hata türlerinin dağılımı</h2>
-    <p class="kutu-aciklama">Nitel analizde her çeviriye atanan hata türlerinin sayısı (bir çeviride birden fazla hata olabilir).</p>
+    <p class="kutu-aciklama">Değerlendiricilerin her çeviriye atadığı hata türleri (bir çeviride birden fazla hata olabilir).</p>
     <div class="tablo-sar"><table>
       <thead><tr><th>Hata türü</th>${modeller.map((m) => `<th class="sayi" style="color:${renk(m)}">${h(m)}</th>`).join('')}<th class="sayi">Toplam</th></tr></thead>
-      <tbody>${tumHatalar.map((t) => {
-        const degerler = modeller.map((m) => hataSay(m, t));
-        return `<tr><td>${h(t)}</td>${degerler.map((v, j) => `<td class="sayi"><span class="isi" style="display:inline-block;min-width:2.2em;padding:.1rem .4rem;background:color-mix(in srgb, ${renk(modeller[j])} ${Math.round((v / enCokHata) * 45)}%, white)">${v}</span></td>`).join('')}
-          <td class="sayi"><strong>${degerler.reduce((a, b) => a + b, 0)}</strong></td></tr>`;
-      }).join('')}</tbody></table></div>
+      <tbody>${hataSatirlari.map((x) => `<tr><td title="${h(x.en)}">${h(x.tr)} <span class="kucuk">(${h(x.en)})</span></td>
+        ${x.degerler.map((v, j) => `<td class="sayi"><span class="isi" style="display:inline-block;min-width:2.2em;padding:.1rem .4rem;background:color-mix(in srgb, ${renk(modeller[j])} ${Math.round((v / enCokHata) * 45)}%, white)">${v}</span></td>`).join('')}
+        <td class="sayi"><strong>${x.toplam}</strong></td></tr>`).join('')}</tbody></table></div>
   </div>`;
 
-  /* Friedman */
+  /* Friedman (anlam aktarımı) */
   const tamBloklar = veri.ifadeler
     .map((f) => veri.ifadeyeGore.get(f.id) || {})
-    .filter((c) => modeller.every((m) => c[m]?.toplam != null))
-    .map((c) => modeller.map((m) => c[m].toplam));
+    .filter((c) => modeller.every((m) => c[m]?.ana != null))
+    .map((c) => modeller.map((m) => c[m].ana));
   const fr = modeller.length >= 2 ? friedman(tamBloklar) : null;
   let friedmanHtml;
   if (!fr) {
@@ -681,19 +709,19 @@ function bulgularSayfasi() {
     friedmanHtml = `
       <div class="istatistik">
         <div><b>χ²(${fr.df}) = ${sayi(fr.Q)}</b><span>Friedman istatistiği</span></div>
-        <div><b>p ${fr.p < 0.001 ? '< 0,001' : '= ' + sayi(fr.p, 3)}</b><span>anlamlılık düzeyi</span></div>
+        <div><b>p ${fr.p < 0.001 ? '&lt; 0,001' : '= ' + sayi(fr.p, 3)}</b><span>anlamlılık düzeyi</span></div>
         <div><b>${fr.n}</b><span>ifade (tüm sistemlerde puanlı)</span></div>
         <div><b>W = ${sayi(fr.W)}</b><span>Kendall uyum katsayısı (etki büyüklüğü)</span></div>
       </div>
       <p class="sonuc-cumle ${anlamli ? 'anlamli' : 'anlamsiz'}">${anlamli
-        ? '<strong>H0 reddedilir (α = 0,05):</strong> sistemlerin toplam çeviri kalitesi puanları arasında istatistiksel olarak anlamlı bir farklılık vardır. Hangi sistemlerin farklılaştığını görmek için ikili karşılaştırmalar (ör. Bonferroni düzeltmeli Wilcoxon) yapılmalıdır.'
-        : '<strong>H0 reddedilemez (α = 0,05):</strong> bu veriyle sistemlerin toplam puanları arasında istatistiksel olarak anlamlı bir farklılık saptanmadı.'}</p>
-      <p class="kucuk">Ortalama sıralar: ${modeller.map((m, j) => `${h(m)} ${sayi(fr.R[j] / fr.n)}`).join(' · ')}</p>`;
+        ? '<strong>H0 reddedilir (α = 0,05):</strong> sistemlerin anlam aktarımı puanları arasında istatistiksel olarak anlamlı bir farklılık vardır. Hangi sistemlerin farklılaştığını görmek için ikili karşılaştırmalar (ör. Bonferroni düzeltmeli Wilcoxon) yapılmalıdır.'
+        : '<strong>H0 reddedilemez (α = 0,05):</strong> bu veriyle sistemlerin anlam aktarımı puanları arasında istatistiksel olarak anlamlı bir farklılık saptanmadı.'}</p>
+      <p class="kucuk">Ortalama sıralar (yüksek = daha iyi): ${modeller.map((m, j) => `${h(m)} ${sayi(fr.R[j] / fr.n)}`).join(' · ')}</p>`;
   }
   const friedmanKutu = `<div class="kutu">
     <h2>Hipotez testi: Friedman testi</h2>
     <p class="kutu-aciklama">Aynı ifadeler her sistemde değerlendirildiği için ilişkili örneklem testi kullanılır.
-      H0: Sistemlerin toplam çeviri kalitesi puanları arasında anlamlı fark yoktur.</p>
+      H0: Sistemlerin anlam aktarımı puanları arasında anlamlı fark yoktur.</p>
     ${friedmanHtml}
     <p class="kucuk">Bu hesap bir önizlemedir. Raporda kullanılacak değerler SPSS, R veya Jamovi gibi bir yazılımla doğrulanmalıdır.</p>
   </div>`;
@@ -701,72 +729,88 @@ function bulgularSayfasi() {
   /* İfade bazında ısı tablosu */
   const isiRenk = (v) => {
     if (v == null) return 'var(--sis-2)';
-    const t = v / 10;
+    const t = (v - 1) / 4;
     return `hsl(${Math.round(8 + t * 117)} ${Math.round(55 - t * 10)}% ${Math.round(86 - t * 6)}%)`;
   };
   const isiTablo = `<div class="kutu">
-    <h2>İfade bazında toplam puanlar</h2>
-    <p class="kutu-aciklama">Her hücre bir çevirinin 10 üzerinden toplam puanıdır. İfadeye tıklayarak ayrıntıları görebilirsiniz.</p>
+    <h2>İfade bazında anlam aktarımı puanları</h2>
+    <p class="kutu-aciklama">Her hücre bir çevirinin 5 üzerinden anlam aktarımı puanıdır. İfadeye tıklayarak çevirileri görebilirsiniz.</p>
     <div class="tablo-sar"><table>
-      <thead><tr><th>İfade</th>${modeller.map((m) => `<th class="sayi" style="color:${renk(m)}">${h(m)}</th>`).join('')}<th class="sayi">Ortalama</th></tr></thead>
+      <thead><tr><th>İfade</th><th>Yöre</th>${modeller.map((m) => `<th class="sayi" style="color:${renk(m)}">${h(m)}</th>`).join('')}<th class="sayi">Ortalama</th></tr></thead>
       <tbody>${veri.sirali.map((f) => {
         const c = veri.ifadeyeGore.get(f.id) || {};
-        return `<tr><td class="tablo-ifade"><a href="#/ifade/${encodeURIComponent(f.id)}">${h(f.ifade)}</a></td>
+        return `<tr><td class="tablo-ifade"><a href="#/ifade/${encodeURIComponent(f.id)}">${h(f.ifade)}</a></td><td class="kucuk">${h(f.yore)}</td>
           ${modeller.map((m) => {
-            const v = c[m]?.toplam ?? null;
-            return `<td class="sayi"><span class="isi" style="display:inline-block;min-width:2.4em;padding:.15rem .4rem;background:${isiRenk(v)}">${v == null ? '—' : sayi(v, v % 1 ? 1 : 0)}</span></td>`;
+            const v = c[m]?.ana ?? null;
+            return `<td class="sayi"><span class="isi" style="display:inline-block;min-width:2.2em;padding:.15rem .4rem;background:${isiRenk(v)}">${v == null ? '—' : sayi(v, v % 1 ? 1 : 0)}</span></td>`;
           }).join('')}
           <td class="sayi">${sayi(ifadeOrtalamasi(f.id), 1)}</td></tr>`;
       }).join('')}</tbody></table></div>
   </div>`;
 
   return `<section class="kap sayfa">${bas}${ozet}
-    <div class="iki-sutun"><div>${toplamGrafik}${ekInceleme}</div><div>${olcutGrafik}</div></div>
+    <div class="iki-sutun"><div>${ortGrafik}</div><div>${dagilimGrafik}</div></div>
     ${friedmanKutu}${hataTablo}${isiTablo}</section>`;
 }
 
 /* ---------- Yöntem ---------- */
 function yontemSayfasi() {
+  const olcekTablo = (o) => `<div class="tablo-sar"><table>
+      <thead><tr><th class="sayi">Puan</th><th>${h(o.ad)} (${o.en})</th></tr></thead>
+      <tbody>${[5, 4, 3, 2, 1].map((p) => `<tr><td class="sayi"><span class="puan ${puanSinifi(p)}">${p}</span></td><td>${h(o.etiketler[p])}</td></tr>`).join('')}</tbody>
+    </table></div>`;
+  const kullanilanHatalar = [...new Set(veri.ceviriler.flatMap((c) => c.hatalar.map(hataAdi)))];
+
   return `<section class="kap sayfa">
     <header class="sayfa-baslik"><h1>Yöntem</h1>
       <p>Araştırma, belge temelli, karşılaştırmalı ve karma yöntemli bir çalışmadır. Aynı kaynak ifadeler üç yapay zekâ
-      sistemiyle aynı yönerge kullanılarak çevrilir; çıktılar insan değerlendiriciler tarafından puanlanır.</p></header>
+      sistemiyle aynı yönerge kullanılarak çevrilmiş; çıktılar insan değerlendiriciler tarafından puanlanmıştır.</p></header>
 
     <div class="kutu"><h2>Araştırma süreci</h2>
       <ol class="adimlar">
-        <li><h3>Veri setinin oluşturulması</h3><p>TDK Derleme Sözlüğü temel alınarak, gerektiğinde Doğu Karadeniz ağızları üzerine akademik yayınlarla desteklenen 50 yöresel ifade belirlenir. Kaynağı ve yöresel bağlantısı doğrulanamayan ifadeler veri setine alınmaz.</p></li>
-        <li><h3>Pilot uygulama</h3><p>Sınırlı sayıda ifadeyle yönergenin ve puanlama ölçütlerinin uygulanabilirliği kontrol edilir.</p></li>
-        <li><h3>Çeviri çıktılarının toplanması</h3><p>Her ifade ChatGPT, Gemini ve Claude'a aynı yönerge ve aynı bağlamsal bilgiyle, her seferinde yeni bir sohbette sunulur. Model/sürüm bilgisi, tarih ve yönerge kaydedilir. Toplam 150 çeviri çıktısı elde edilir.</p></li>
-        <li><h3>Değerlendirme</h3><p>Çıktılar, insan değerlendiricilerin hazırlayıp uzlaştığı referans çevirilerle karşılaştırılarak beş ölçüt üzerinden puanlanır; hatalar nitel olarak sınıflandırılır.</p></li>
-        <li><h3>Analiz ve sözlük</h3><p>Puanlar betimsel istatistiklerle özetlenir ve ilişkili örneklem testiyle (ör. Friedman) karşılaştırılır. Bulgular bu dijital sözlük prototipine dönüştürülür.</p></li>
+        <li><h3>Veri setinin oluşturulması</h3><p>Doğu Karadeniz Kültür Envanteri Projesi Yerel Sözlüğü'nden (karadeniz.gov.tr) Trabzon, Rize, Giresun ve Ordu yörelerine ait 50 yöresel ifade, standart Türkçe karşılıklarıyla birlikte seçilmiştir.</p></li>
+        <li><h3>Pilot uygulama</h3><p>Yönerge sınırlı sayıda ifadeyle denenmiştir. Modellerin kültüre özgü ifadeleri tek kelimeye indirgediği gözlendiğinden yönergeye “doğrudan bir karşılığı yoksa kısa, açıklayıcı bir ifade kullanabilirsin” kuralı eklenmiştir.</p></li>
+        <li><h3>Çeviri çıktılarının toplanması</h3><p>Her ifade ChatGPT, Gemini ve Claude'a aynı yönergeyle sunulmuş, toplam 150 çeviri çıktısı elde edilmiştir. Yönergede yalnızca ifade ve yöre bilgisi verilmiş; ifadenin anlamı verilmemiştir.</p></li>
+        <li><h3>Değerlendirme</h3><p>Çıktılar insan değerlendiriciler tarafından, hazırlanan İngilizce referans çevirilerle karşılaştırılarak anlam aktarımı ve akıcılık bakımından 1–5 ölçeğinde puanlanmış; hatalar türlerine göre sınıflandırılmıştır.</p></li>
+        <li><h3>Analiz ve sözlük</h3><p>Puanlar betimsel istatistiklerle özetlenmiş ve ilişkili örneklem testiyle (Friedman) karşılaştırılmıştır. Bulgular bu dijital sözlük prototipine dönüştürülmüştür.</p></li>
       </ol>
     </div>
 
-    <div class="kutu"><h2>Değerlendirme ölçütleri</h2>
-      <p class="kutu-aciklama">Her çeviri beş ölçütte 0–2 puan alır; toplam puan 10 üzerindendir.</p>
-      <div class="tablo-sar"><table>
-        <thead><tr><th>Ölçüt</th><th>Neyi değerlendirir?</th></tr></thead>
-        <tbody>${OLCUTLER.map((o) => `<tr><td><strong>${h(o.ad)}</strong></td><td>${h(o.aciklama)}</td></tr>`).join('')}</tbody>
-      </table></div>
-      <div class="olcek-izgara">
-        <div style="background:#fbe4de;color:var(--kotu)"><b>0</b>Yetersiz veya yanlış aktarım</div>
-        <div style="background:#fbefd6;color:#8c6110"><b>1</b>Kısmen doğru aktarım</div>
-        <div style="background:#e0f0e1;color:var(--iyi)"><b>2</b>Yeterli ve doğru aktarım</div>
+    <div class="kutu"><h2>Kullanılan yönerge</h2>
+      <p class="kutu-aciklama">Üç sistemde de her ifade için aynı metin kullanılmıştır; yalnızca ifade ve yöre değişir.</p>
+      <pre class="yonerge">Aşağıdaki ifade, Türkiye'nin Doğu Karadeniz yöresine ait yöresel bir ifadedir.
+Bu ifadeyi İngilizceye çevir.
+
+Yöresel ifade: {ifade}
+Yöre: {yöre}
+
+Kurallar:
+- Yalnızca İngilizce çeviriyi yaz.
+- Doğrudan bir karşılığı yoksa kısa, açıklayıcı bir ifade kullanabilirsin.
+- Ayrıca açıklama, alternatif, not veya tırnak işareti ekleme.
+- Cevabın tek satır olsun.</pre>
+    </div>
+
+    <div class="kutu"><h2>Puanlama ölçekleri</h2>
+      <p class="kutu-aciklama">TAUS tarzı iki ölçüt kullanılmıştır; her ölçüt 1–5 arasında puanlanır.</p>
+      <div class="iki-sutun">
+        <div><p>${h(OLCUTLER[0].aciklama)}</p>${olcekTablo(OLCUTLER[0])}</div>
+        <div><p>${h(OLCUTLER[1].aciklama)}</p>${olcekTablo(OLCUTLER[1])}</div>
       </div>
     </div>
 
     <div class="iki-sutun">
       <div class="kutu"><h2>Hata türleri</h2>
-        <ul class="liste-temiz">${HATA_TURLERI.map((t) => `<li><strong>${h(t.ad)}:</strong> ${h(t.aciklama)}</li>`).join('')}</ul>
+        <p class="kutu-aciklama">Değerlendirmede kullanılan hata türleri (MQM çerçevesi).</p>
+        <ul class="liste-temiz">${kullanilanHatalar.map((t) => `<li><strong>${h(t)}</strong>${HATA_ACIKLAMA[t] ? ': ' + h(HATA_ACIKLAMA[t]) : ''}</li>`).join('')}</ul>
       </div>
-      <div class="kutu"><h2>Kontrol önlemleri</h2>
+      <div class="kutu sinirlilik"><h2>Sınırlılıklar</h2>
         <ul class="liste-temiz">
-          <li>Üç sistemde de aynı yönerge ve aynı bağlamsal bilgi kullanılır.</li>
-          <li>Çıktılar yeni sohbetlerde alınır; önceki sohbet bağlamının etkisi azaltılır.</li>
-          <li>Model/sürüm bilgisi ve tarih kaydedilir; 150 çıktı kısa sürede (ör. bir hafta) toplanır.</li>
-          <li>Puanlama anahtarı önceden tanımlanır; mümkünse iki değerlendirici bağımsız puanlar, görüş ayrılıkları uzlaşıyla çözülür.</li>
-          <li>Çıktıların %20'si iki hafta sonra yeniden puanlanır; ağırlıklı kappa 0,60'ın altındaysa ölçütler netleştirilir.</li>
-          <li>BLEU/METEOR gibi otomatik ölçütler yalnızca yardımcı analiz olarak kullanılır.</li>
+          <li>Çeviri çıktıları her sistemde tek bir sohbet oturumu içinde toplanmıştır; modellerin önceki ifadeleri ve kendi yanıtlarını bağlam olarak kullanmış olma olasılığı dışlanamamaktadır.</li>
+          <li>Referans çeviriler ve puanlar henüz son kontrolden geçmemiştir; sitedeki sonuçlar ön sonuçlardır.</li>
+          <li>Kültürel anlamın korunması ayrı bir ölçüt olarak puanlanmamış, anlam aktarımı puanı içinde değerlendirilmiştir.</li>
+          <li>Bazı sistemler için model sürümü kaydedilmemiştir.</li>
+          <li>Yapay zekâ çıktıları zamana ve sürüme göre değişebilir; aynı yönerge farklı zamanlarda farklı yanıtlar üretebilir.</li>
         </ul>
       </div>
     </div>
@@ -863,7 +907,7 @@ function yonlendir() {
   sayfaBasligi = sayfa.baslik;
   const main = document.getElementById('icerik');
   const icerik = sayfa.fn(parcalar.slice(1), new URLSearchParams(sorgu));
-  main.innerHTML = (veri.ornekVar ? ornekUyarisi() : '') + icerik;
+  main.innerHTML = (veri.ornekVar || veri.dogrulanmamisVar ? ornekUyarisi() : '') + icerik;
   sayfa.bagla?.();
 
   document.title = sayfaBasligi ? `${sayfaBasligi} · ${SITE_ADI}` : SITE_ADI;
