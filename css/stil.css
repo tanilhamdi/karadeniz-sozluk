@@ -124,8 +124,11 @@ a:hover { color: var(--cay); }
 
 /* ---------- Ana sayfa: manzara ---------- */
 /* Manzara ekrana sabitlenir; sayfa kaydırılınca içerik onun önünden geçer. */
+/* Yükseklik, telefonda adres çubuğu gizlendiğindeki en büyük ekran boyuna (lvh) sabitlenir;
+   böylece kaydırırken çubuk açılıp kapandığında katman yeniden boyutlanıp zıplamaz. */
 .sabit-arka {
-  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  position: fixed; top: 0; left: 0; right: 0; height: 100vh; height: 100lvh;
+  z-index: -1; pointer-events: none;
   background: linear-gradient(180deg, #c9d8d6 0%, #dfe7e2 45%, #eef2ec 70%);
 }
 .kahraman { position: relative; padding: 4.5rem 0 15rem; }
