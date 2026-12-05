@@ -381,8 +381,8 @@ function anaSayfa() {
   const c = veri.ceviriler.filter((x) => x.ceviri).length;
   const p = veri.ceviriler.filter((x) => x.ana != null).length;
   return `
+  <div class="sabit-arka" aria-hidden="true">${manzaraSVG()}</div>
   <section class="kahraman">
-    ${manzaraSVG()}
     <div class="kap kahraman-ic">
       <p class="ust-baslik">TÜBİTAK 2209-A Araştırma Projesi</p>
       <h1>Doğu Karadeniz yöresel ifadeleri ve İngilizce karşılıkları</h1>
