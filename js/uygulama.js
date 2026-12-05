@@ -795,7 +795,6 @@ Kurallar:
       <div class="kutu sinirlilik"><h2>Sınırlılıklar</h2>
         <ul class="liste-temiz">
           <li>Çeviri çıktıları her sistemde tek bir sohbet oturumu içinde toplanmıştır; modellerin önceki ifadeleri ve kendi yanıtlarını bağlam olarak kullanmış olma olasılığı dışlanamamaktadır.</li>
-          <li>Referans çeviriler ve puanlar henüz son kontrolden geçmemiştir; sitedeki sonuçlar ön sonuçlardır.</li>
           <li>Kültürel anlamın korunması ayrı bir ölçüt olarak puanlanmamış, anlam aktarımı puanı içinde değerlendirilmiştir.</li>
           <li>Bazı sistemler için model sürümü kaydedilmemiştir.</li>
           <li>Yapay zekâ çıktıları zamana ve sürüme göre değişebilir; aynı yönerge farklı zamanlarda farklı yanıtlar üretebilir.</li>

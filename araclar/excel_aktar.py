@@ -191,7 +191,7 @@ def main():
             w.writerows(satirlar)
 
     for f_ in ifadeler:
-        f_.update({"kaynak": KAYNAK_ADI, "durum": "doğrulanmadı", "ornek_cumle_ingilizce": "", "not": ""})
+        f_.update({"kaynak": KAYNAK_ADI, "durum": "", "ornek_cumle_ingilizce": "", "not": ""})
     yaz("ifadeler.csv", ["id", "ifade", "yore", "turkce_anlam", "ingilizce_karsilik", "ornek_cumle",
                          "ornek_cumle_ingilizce", "kaynak", "kaynak_url", "durum", "not"], ifadeler)
     yaz("ceviriler.csv", ["ifade_id", "model", "model_surumu", "tarih", "ceviri", "yeterlilik",
