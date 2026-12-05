@@ -200,8 +200,6 @@ a:hover { color: var(--cay); }
   padding: .2rem .6rem; border-radius: 999px; background: var(--sis-2); color: var(--metin-2);
   white-space: nowrap; vertical-align: middle;
 }
-.rozet-ok { background: #e2f1e3; color: var(--iyi); }
-.rozet-uyari { background: #fbe9e4; color: var(--kotu); }
 .rozet-ornek { background: #fdf0d9; color: #8a5a10; }
 .rozet-yore { background: #e3eef0; color: var(--deniz-2); }
 
@@ -249,7 +247,6 @@ a:hover { color: var(--cay); }
 .bilgi-kutu h2 { font-size: .8rem; font-family: var(--sans); text-transform: uppercase; letter-spacing: .1em; color: var(--metin-2); margin-bottom: .6rem; }
 .bilgi-kutu p { margin: 0; font-size: 1.1rem; }
 .bilgi-kutu.referans { background: linear-gradient(160deg, #eef6ee, #fff 70%); border-color: #c6dfc6; }
-.bilgi-kutu.referans.dogrulanmamis { background: linear-gradient(160deg, #fdf6ea, #fff 70%); border-color: #efd9b4; }
 .buyuk-en { font-family: var(--serif); font-size: 1.45rem !important; color: var(--deniz); }
 .bilgi-kutu .kucuk { margin-top: .7rem; font-size: .85rem; }
 

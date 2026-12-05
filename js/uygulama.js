@@ -164,9 +164,7 @@ function csvAyristir(metin) {
 /* ---------- Satırları uygulama verisine çevirme ---------- */
 function durumBelirle(s) {
   const d = sadelestir(s).trim();
-  if (d.includes('ornek')) return 'ornek';
-  if (['dogrulandi', 'dogrulanmis', 'evet', 'onaylandi'].includes(d)) return 'dogrulandi';
-  return 'dogrulanmadi';
+  return d.includes('ornek') ? 'ornek' : '';
 }
 
 function modelBelirle(s) {
@@ -239,7 +237,6 @@ function veriyiKur(ifSatirlar, cevSatirlar) {
   veri.yoreler = [...new Set(veri.ifadeler.flatMap((f) => f.yore.split(',').map((s) => s.trim()).filter(Boolean)))]
     .sort((a, b) => a.localeCompare(b, 'tr'));
   veri.ornekVar = veri.ifadeler.some((f) => f.durum === 'ornek');
-  veri.dogrulanmamisVar = veri.ifadeler.some((f) => f.durum !== 'dogrulandi');
   veri.yuklendi = true;
 }
 
@@ -307,9 +304,7 @@ function friedman(bloklar) {
    Ortak parçalar
    ========================================================== */
 function durumRozeti(d) {
-  if (d === 'ornek') return '<span class="rozet rozet-ornek">Örnek veri</span>';
-  if (d === 'dogrulandi') return '<span class="rozet rozet-ok">✓ Doğrulandı</span>';
-  return '<span class="rozet rozet-uyari">Doğrulanmadı</span>';
+  return d === 'ornek' ? '<span class="rozet rozet-ornek">Örnek veri</span>' : '';
 }
 
 function puanSinifi(p) {
@@ -329,11 +324,8 @@ function hataCipi(en) {
 }
 
 function ornekUyarisi() {
-  const metin = veri.ornekVar
-    ? `Bu sitede şu an <strong>örnek veriler</strong> gösterilmektedir. İfadeler, yapay zekâ çevirileri ve puanlar
-       yalnızca tasarımı göstermek içindir; araştırma sonucu değildir.`
-    : `<strong>Ön sonuçlar.</strong> Referans çeviriler ve puanlar henüz doğrulanmamıştır; değerlendirme sürmektedir.
-       Buradaki bilgiler kesin sonuç olarak kullanılmamalıdır.`;
+  const metin = `Bu sitede şu an <strong>örnek veriler</strong> gösterilmektedir. İfadeler, yapay zekâ çevirileri ve puanlar
+       yalnızca tasarımı göstermek içindir; araştırma sonucu değildir.`;
   return `<div class="ornek-serit" role="note"><div class="kap">${SIMGE.uyari}<span>${metin}</span></div></div>`;
 }
 
@@ -394,7 +386,7 @@ function anaSayfa() {
     <div class="kap kahraman-ic">
       <p class="ust-baslik">TÜBİTAK 2209-A Araştırma Projesi</p>
       <h1>Doğu Karadeniz yöresel ifadeleri ve İngilizce karşılıkları</h1>
-      <p class="giris">Belgelenmiş yöresel ifadelerin standart Türkçe açıklamaları, doğrulanmış İngilizce karşılıkları
+      <p class="giris">Belgelenmiş yöresel ifadelerin standart Türkçe açıklamaları, İngilizce karşılıkları
         ve ChatGPT, Gemini, Claude çevirilerinin karşılaştırmalı değerlendirmesi.</p>
       <form class="arama buyuk" id="ana-arama" role="search">
         <label for="ana-arama-kutu" class="gizli">Sözlükte ara</label>
@@ -555,7 +547,6 @@ function ifadeSayfasi([id]) {
   const f = veri.sirali[i];
   const cev = veri.ifadeyeGore.get(f.id) || {};
   const onceki = veri.sirali[i - 1], sonraki = veri.sirali[i + 1];
-  const dogru = f.durum === 'dogrulandi';
   sayfaBasligi = f.ifade;
 
   return `
@@ -574,12 +565,9 @@ function ifadeSayfasi([id]) {
         ${f.ornek ? `<blockquote class="ornek-kullanim"><p>${h(f.ornek)}</p>
           ${f.ornekCeviri ? `<footer lang="en">${h(f.ornekCeviri)}</footer>` : ''}</blockquote>` : ''}
       </section>
-      <section class="bilgi-kutu referans ${dogru ? '' : 'dogrulanmamis'}">
+      <section class="bilgi-kutu referans">
         <h2>İngilizce karşılık</h2>
         <p class="buyuk-en" lang="en">${h(f.karsilik) || '<em>Henüz girilmedi</em>'}</p>
-        <p class="kucuk">${dogru
-          ? 'İnsan değerlendiriciler tarafından hazırlanıp uzlaşıyla doğrulanan referans çeviri.'
-          : '⚠ Bu karşılık henüz doğrulanmamıştır; kesin bilgi olarak kullanılmamalıdır.'}</p>
       </section>
     </div>
 
@@ -855,7 +843,7 @@ function hakkindaSayfasi() {
       Doğu Karadeniz yöresine ait belgelenmiş ifadelerin İngilizceye çevrilmesinde ChatGPT, Gemini ve Claude sistemlerinin
       performansını karşılaştırır ve bulguları bu aranabilir dijital sözlük prototipine dönüştürür. Proje, TÜBİTAK'ın
       <strong>Kültürel Miras</strong> ve <strong>Yapay Zekâ</strong> öncelikli alanlarıyla ilişkilidir.</p>
-      <p class="kucuk">Dijital sözlükte her ifadenin kaynağı gösterilir; doğrulanmamış karşılıklar kesin bilgi olarak sunulmaz.</p>
+      <p class="kucuk">Dijital sözlükte her ifadenin kaynağı gösterilir.</p>
       <div class="anahtar-kelimeler">
         ${['Doğu Karadeniz ağızları', 'yöresel ifadeler', 'yapay zekâ destekli çeviri', 'çeviri değerlendirmesi', 'dijital sözlük']
           .map((k) => `<span class="rozet">${k}</span>`).join('')}
@@ -909,7 +897,7 @@ function yonlendir() {
   sayfaBasligi = sayfa.baslik;
   const main = document.getElementById('icerik');
   const icerik = sayfa.fn(parcalar.slice(1), new URLSearchParams(sorgu));
-  main.innerHTML = (veri.ornekVar || veri.dogrulanmamisVar ? ornekUyarisi() : '') + icerik;
+  main.innerHTML = (veri.ornekVar ? ornekUyarisi() : '') + icerik;
   sayfa.bagla?.();
 
   document.title = sayfaBasligi ? `${sayfaBasligi} · ${SITE_ADI}` : SITE_ADI;

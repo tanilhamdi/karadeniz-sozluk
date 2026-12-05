@@ -54,10 +54,8 @@ Ardından `veri/ifadeler.csv` ve `veri/ceviriler.csv` dosyalarını yeniden üre
 | `ingilizce_karsilik` | İnsan referans çevirisi |
 | `ornek_cumle`, `ornek_cumle_ingilizce` | İsteğe bağlı |
 | `kaynak`, `kaynak_url` | Kaynak adı ve bağlantısı |
-| `durum` | `doğrulandı`, `doğrulanmadı` veya `örnek` |
+| `durum` | İsteğe bağlı; `örnek` yazılırsa sitede örnek veri uyarısı çıkar |
 | `not` | İsteğe bağlı |
-
-`durum` değeri `doğrulandı` olmayan karşılıklar sitede "doğrulanmamıştır" uyarısıyla gösterilir ve sayfanın üstünde "ön sonuçlar" şeridi çıkar.
 
 ### `veri/ceviriler.csv`: bir satır = bir yapay zekâ çevirisi
 
